@@ -403,6 +403,17 @@ body {
   max-width: 40%
 }
 
+#modal6 .modal-content, #modal7 .modal-content { /* Size to content, scroll if the screen is too short */
+  height: auto;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#modal7 b .project-image {
+  margin-top: 20px;
+  max-width: 35%
+}
+
 .modal a {
   text-decoration: none;
   color: #ffffff;
