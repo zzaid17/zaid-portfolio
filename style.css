@@ -22,6 +22,7 @@ body {
     position: relative;
     width: 100%;
     min-height: 100vh; /* At least one screen tall, but grows if the content needs more room (zoomed in, short screens) */
+    min-height: 100svh; /* Visible screen height on phones (excludes the browser's address bar); vh above is the fallback */
     display: flex;
     flex-direction: column;
     background-color: #000;
