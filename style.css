@@ -373,22 +373,19 @@ body {
   background-color: rgba(0, 0, 0, 0.8);
   justify-content: center;
   align-items: center;
+  padding: 20px; /* Keep a margin between the popup and the screen edges */
   z-index: 1000;
 }
 
 .modal-content {
   background-color: #121212;
-  padding: 20px;
+  padding: 30px;
   border-radius: 10px;
   text-align: center;
   max-width: 1000px;
   width: 100%;
-  max-height: 720px;
-  height: 100%;
-}
-
-#modal4 .modal-content { /* Custom modal size for modal 4 since no picture */
-  max-height: 400px;
+  max-height: 100%; /* Never taller than the screen; scroll inside instead of getting cut off */
+  overflow-y: auto;
 }
 
 .modal-content h2 {
@@ -409,30 +406,14 @@ body {
   cursor: pointer;
 }
 
-#modal2 b .project-image {
-  margin-top: 10px;
-  max-width: 80%
-}
-
-#modal3 b .project-image {
-  margin-top: 0px;
-  max-width: 50%
-}
-
-#modal5 b .project-image {
-  margin-top: 30px;
-  max-width: 40%
-}
-
-#modal6 .modal-content, #modal7 .modal-content { /* Size to content, scroll if the screen is too short */
+.modal-content img {
+  display: block;
+  margin: 10px auto 0;
+  width: auto;
   height: auto;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-#modal7 b .project-image {
-  margin-top: 20px;
-  max-width: 35%
+  max-width: 100%;
+  max-height: 45vh; /* Leaves room for the text on any screen */
+  border-radius: 8px;
 }
 
 .modal a {
@@ -637,15 +618,22 @@ body {
     margin-bottom: -20px;
   }
 
+  .modal {
+    padding: 10px;
+  }
+
   .modal-content {
-    width: 95vw;
-    height: auto;
-    max-height: none;
-    padding: 15px;
+    padding: 20px 15px;
+  }
+
+  .modal-content h2 {
+    font-size: 24px;
+    padding: 0 20px; /* Keep long titles clear of the close button */
   }
 
   .modal-content p {
     font-size: 16px;
+    margin-top: 1rem;
   }
 
   #contact form input,
