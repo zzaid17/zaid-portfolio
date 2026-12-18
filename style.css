@@ -50,7 +50,9 @@ body {
 }
 
 .container {
-    padding: 10px 10%;
+    /* 10% side padding, growing on wide (or zoomed-out) screens so content never exceeds 1200px.
+       Every section uses this, so they all line up. */
+    padding: 10px max(10%, calc((100% - 1200px) / 2));
 }
 
 #header nav {
@@ -62,7 +64,7 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 10px 10%;
+    padding: 10px max(10%, calc((100% - 1200px) / 2)); /* Same as .container, so the links line up with the content */
     z-index: 999;     /* Above page content, below modals (1000) */
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -247,12 +249,10 @@ body {
 
 #experience {
   color: white;
-  padding: 35px 1rem;
+  padding: 35px 0;
 }
 
 #experience .container {
-  max-width: 1400px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -305,13 +305,11 @@ body {
 
 #projects {
   color: white;
-  padding: 35px 1rem;
+  padding: 35px 0;
 }
 
 #projects .container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 10px 5%; /* Narrower side padding than other sections so all projects fit in one row on desktop */
+  padding: 10px max(5%, calc((100% - 1300px) / 2)); /* Narrower side padding than other sections so all projects fit in one row on desktop */
 }
 
 #projects .sub-title {
