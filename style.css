@@ -505,17 +505,26 @@ body {
   }
 
   #header nav {
-    padding: 10px 5%;
+    /* One compact row of links, so the fixed nav doesn't cover much of a phone screen */
+    padding: 8px 0;
     justify-content: center;
   }
 
-  #header .container {
-    padding-top: 110px; /* Nav wraps to two rows (100px) on small screens */
-    padding-bottom: 30vh;
+  #header nav ul {
+    width: 100%;
+    justify-content: space-evenly;
   }
 
-  #about, #experience, #projects, #contact {
-    scroll-margin-top: 120px;
+  #header nav ul li {
+    margin: 6px 4px;
+  }
+
+  #header nav ul li a {
+    font-size: clamp(15px, 3.8vw, 18px);
+  }
+
+  #header .container {
+    padding-bottom: 30vh;
   }
 
   .experience-item {
@@ -560,4 +569,16 @@ body {
     margin-top: 1rem;
   }
 
+}
+
+/* Very narrow phones (e.g. 320px): the nav wraps to two rows */
+
+@media (max-width: 340px) {
+  #header .container {
+    padding-top: 100px;
+  }
+
+  #about, #experience, #projects, #contact {
+    scroll-margin-top: 100px;
+  }
 }
