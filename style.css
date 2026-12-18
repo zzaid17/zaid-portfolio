@@ -44,7 +44,7 @@ body {
 #header .header-text {
     position: relative;
     z-index: 1;
-    font-size: 30px;
+    font-size: clamp(20px, 1rem + 1vw, 30px); /* Scales with the window, 30px on desktop */
     color: #ffffff;
     opacity: 1;
 }
@@ -125,7 +125,7 @@ body {
 }
 
 #header .header-text h1 {
-    font-size: 60px;
+    font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
     margin-top: 20px;
 }
 
@@ -194,7 +194,7 @@ body {
 }
 
 #about .sub-title {
-    font-size: 60px;
+    font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
     font-weight: 600;
     margin-bottom: 5px;
 }
@@ -259,7 +259,7 @@ body {
 }
 
 #experience .sub-title {
-  font-size: 60px;
+  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
   font-weight: 600;
   text-align: center;
 }
@@ -288,12 +288,12 @@ body {
 }
 
 .experience-details h2 {
-  font-size: 30px;
+  font-size: clamp(24px, 1rem + 1vw, 30px);
   margin-bottom: 10px;
 }
 
 .experience-details h3 {
-  font-size: 20px;
+  font-size: clamp(17px, 0.9rem + 0.4vw, 20px);
   margin-bottom: 10px;
 }
 
@@ -313,7 +313,7 @@ body {
 }
 
 #projects .sub-title {
-  font-size: 60px;
+  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
   font-weight: 600;
   text-align: center;
   margin-bottom: 2rem;
@@ -469,7 +469,7 @@ body {
 }
 
 #contact .sub-title {
-  font-size: 60px;
+  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
   font-weight: 600;
   text-align: center;
   margin-bottom: 17px; /* + the inputs' 15px top margin = 2rem, matching the other sections */
@@ -549,12 +549,7 @@ body {
   }
 
   #header .header-text {
-    font-size: 22px;
     text-align: center;
-  }
-
-  #header .header-text h1 {
-    font-size: 36px;
   }
 
   #header .icons a {
@@ -596,7 +591,6 @@ body {
   #experience .sub-title,
   #projects .sub-title,
   #contact .sub-title {
-    font-size: 38px;
     text-align: center;
   }
 
