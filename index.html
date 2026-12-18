@@ -253,13 +253,15 @@
 <div id="modal6" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
-    <h2>CellForge - Lithium-Ion Cell Refurbishment System</h2>
-    <p>CellForge is my capstone project for ENEL 500, which my team and I are currently working on. It's a system that
-      charges, tests, and refurbishes used lithium-ion battery cells so they can be put back to use instead of thrown away.
-      Up to four cells can be loaded at once, and each one is checked to make sure it's safe, charged, drained to measure
-      how much capacity it has left, and then charged back up. My role on the team is developing the firmware, the code
-      running on the board's microcontroller that controls each cell's charging and keeps an eye out for anything unsafe,
-      like a cell overheating. The project is still in progress, so stay tuned for more!</p>
+    <h2>CellForge</h2>
+    <p>CellForge is my electrical engineering capstone project: an open-source, ESP32-based charger and analyzer 
+      that tests four 18650 lithium-ion cells at once. The goal is to refurbish used cells so that they can be packaged into new battery
+      packs and reused. Each bay fully charges a cell with a TP5100 charger, drains it through a
+      constant-current load to calculate its capacity (plus its internal resistance), and then charges it back up.
+      INA219 and ADS1115 sensors track voltage, current and temperature. My main responsibility is firmware development, which is implemented
+      as 4 separate state machines (one for each bay) on a 100 ms FreeRTOS loop, with continuous monitoring of voltage, current, and temperature
+      for fault detection and cell protection. Results and live data are sent over Wi-Fi to an ASP.NET backend and Azure SQL database, 
+      allowing users to register cells and track bay information from a web dashboard.</p>
     <a href="https://github.com/ENEL-500-CellForge/ENEL-500-CellForge-Embedded" target="_blank" aria-label="GitHub Repository">
       <i class="fa-brands fa-github"></i></a>
   </div>
