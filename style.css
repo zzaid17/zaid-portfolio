@@ -536,10 +536,10 @@ body {
     width: 100%;
   }
 
-  .project-item img {
-    max-width: 100%;
-    margin-top: auto;
-    margin-bottom: -20px;
+  .project-item h2 {
+    /* Cards stack in one column here, so titles don't need a fixed height to line up across a row */
+    height: auto;
+    margin-top: 0;
   }
 
   .modal {
