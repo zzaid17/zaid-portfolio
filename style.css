@@ -316,6 +316,11 @@ body {
 }
 
 /* Modals */
+
+body.modal-open { /* Set by popup.js while a popup is open, so the page behind it doesn't scroll */
+  overflow: hidden;
+}
+
 .modal {
   display: none;
   position: fixed;
@@ -339,6 +344,7 @@ body {
   width: 100%;
   max-height: 100%; /* Never taller than the screen; scroll inside instead of getting cut off */
   overflow-y: auto;
+  overscroll-behavior: contain; /* Scrolling past the end of the popup doesn't scroll the page */
 }
 
 .modal-content h2 {
