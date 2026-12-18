@@ -57,6 +57,27 @@ body {
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
+    position: fixed;  /* Follows the user as they scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 10%;
+    z-index: 999;     /* Above page content, below modals (1000) */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#header nav.scrolled { /* Background fades in once the user scrolls past the top (see nav.js) */
+    background-color: rgba(8, 8, 8, 0.9);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+#header .container {
+    padding-top: 60px; /* Room for the fixed nav (50px) plus the original 10px, so the header text doesn't shift */
+}
+
+#about, #experience, #projects, #contact {
+    scroll-margin-top: 70px; /* Keep section titles from landing under the fixed nav */
 }
 
 #header nav ul li {
@@ -549,6 +570,19 @@ body {
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  #header nav {
+    padding: 10px 5%;
+    justify-content: center;
+  }
+
+  #header .container {
+    padding-top: 110px; /* Nav wraps to two rows (100px) on small screens */
+  }
+
+  #about, #experience, #projects, #contact {
+    scroll-margin-top: 120px;
   }
 
   #about .container {
