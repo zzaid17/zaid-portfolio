@@ -114,13 +114,7 @@ body {
 }
 
 #header nav ul li a:hover::after {
-    content: '';
     width: 100%;
-    height: 5px;
-    background: #6fa8dc;
-    position: absolute;
-    left: 0;
-    bottom: -8px;
     transition: 0.5s;
 }
 
@@ -193,56 +187,13 @@ body {
   border-radius: 15px;
 }
 
-#about .sub-title {
+.sub-title { /* Section titles: About Me, Experience, Projects, Contact Me */
     font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
     font-weight: 600;
+}
+
+#about .sub-title {
     margin-bottom: 5px;
-}
-
-#about .tab-titles {
-     display: flex;
-     margin: 20px 0 40px;
-}
-
-#about .tab-links {
-    margin-right: 50px;
-    font-size: 18px;
-    font-weight: 500;
-    cursor: pointer;
-    position: relative;
-}
-
-#about .tab-links::after {
-    content: '';
-    width: 0;
-    height: 3px;
-    background: #6fa8dc;
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-    transition: 0.5s
-}
-
-#about .tab-links.active-link::after {
-    width: 50%
-}
-
-#about .tab-contents ul li {
-    list-style: none;
-    margin: 10px 0;
-}
-
-#about .tab-contents ul li span {
-    color: #6fa8dc;
-    font-size: 14px;
-}
-
-#about .tab-contents {
-    display: none
-}
-
-#about .tab-contents.active-tab {
-    display: block;
 }
 
 /* Experience */
@@ -259,8 +210,6 @@ body {
 }
 
 #experience .sub-title {
-  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
-  font-weight: 600;
   text-align: center;
 }
 
@@ -313,8 +262,6 @@ body {
 }
 
 #projects .sub-title {
-  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
-  font-weight: 600;
   text-align: center;
   margin-bottom: 2rem;
 }
@@ -357,11 +304,6 @@ body {
   justify-content: center;
 }
 
-.project-item p {
-  margin-top: 15px;
-  font-size: 20px;
-}
-
 /* Modals */
 .modal {
   display: none;
@@ -402,7 +344,7 @@ body {
   top: 10px;
   right: 15px;
   font-size: 20px;
-  font-weight: bold;;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -469,8 +411,6 @@ body {
 }
 
 #contact .sub-title {
-  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
-  font-weight: 600;
   text-align: center;
   margin-bottom: 17px; /* + the inputs' 15px top margin = 2rem, matching the other sections */
 }
@@ -553,16 +493,7 @@ body {
   }
 
   #header .icons a {
-    text-decoration: none;
-    color: #ffffff;
     display: inline;
-  }
-
-  #header .icons i {
-    cursor: pointer;
-    margin-right: 10px;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-    font-size: 30px;
   }
 
   #header nav ul {
@@ -585,13 +516,6 @@ body {
 
   #about, #experience, #projects, #contact {
     scroll-margin-top: 120px;
-  }
-
-  #about .sub-title,
-  #experience .sub-title,
-  #projects .sub-title,
-  #contact .sub-title {
-    text-align: center;
   }
 
   .experience-item {
