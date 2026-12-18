@@ -311,6 +311,7 @@ body {
 #projects .container {
   max-width: 1600px;
   margin: 0 auto;
+  padding: 10px 5%; /* Narrower side padding than other sections so all projects fit in one row on desktop */
 }
 
 #projects .sub-title {
@@ -327,15 +328,18 @@ body {
   gap: 2rem;
 }
 .project-item {
-  width: 250px;
+  /* Cards share the row equally, shrinking from 250px down to 180px before wrapping to a new row */
+  flex: 1 1 0;
+  min-width: 180px;
+  max-width: 250px;
   text-align: center;
 }
 
-
-
 .project-item img {
-  width: 250px;
-  height: 175px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 250 / 175; /* Keep the original card shape at any width */
+  object-fit: cover;
   border-radius: 8px;
   margin-bottom: 1rem;
   cursor: pointer;
