@@ -174,7 +174,7 @@ body {
 /* About */
 
 #about {
-    padding: 80px 0;
+    padding: 80px 0 35px;
     color: #ffffff;
 }
 
@@ -247,7 +247,7 @@ body {
 
 #experience {
   color: white;
-  padding: 2rem 1rem;
+  padding: 35px 1rem;
 }
 
 #experience .container {
@@ -305,7 +305,7 @@ body {
 
 #projects {
   color: white;
-  padding: 2rem 1rem;
+  padding: 35px 1rem;
 }
 
 #projects .container {
@@ -318,7 +318,7 @@ body {
   font-size: 60px;
   font-weight: 600;
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .project-row {
@@ -465,7 +465,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 50px;
 }
 
 #contact form input, form textarea {
@@ -480,12 +479,15 @@ body {
   border-radius: 10px;
 }
 
+#contact {
+  padding: 45px 0 60px;
+}
+
 #contact .sub-title {
   font-size: 60px;
   font-weight: 600;
   text-align: center;
-  margin-bottom: 10px;
-  margin-top: 50px
+  margin-bottom: 17px; /* + the inputs' 15px top margin = 2rem, matching the other sections */
 }
 
 #contact form .btn2 {
