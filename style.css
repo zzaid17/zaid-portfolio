@@ -21,7 +21,9 @@ body {
 #header {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh; /* At least one screen tall, but grows if the content needs more room (zoomed in, short screens) */
+    display: flex;
+    flex-direction: column;
     background-color: #000;
 }
 
@@ -42,7 +44,6 @@ body {
 #header .header-text {
     position: relative;
     z-index: 1;
-    margin-top: 20%;
     font-size: 30px;
     color: #ffffff;
     opacity: 1;
@@ -73,7 +74,14 @@ body {
 }
 
 #header .container {
-    padding-top: 60px; /* Room for the fixed nav (50px) plus the original 10px, so the header text doesn't shift */
+    /* Vertically center the header text in the space below the nav; the larger bottom padding keeps it
+       sitting a little above center */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px; /* Room for the fixed nav (50px) plus 10px */
+    padding-bottom: 20vh;
 }
 
 #about, #experience, #projects, #contact {
@@ -112,12 +120,6 @@ body {
     left: 0;
     bottom: -8px;
     transition: 0.5s;
-}
-
-#header .header-text {
-    margin-top: 20%;
-    font-size: 30px;
-    
 }
 
 #header .header-text h1 {
@@ -545,7 +547,6 @@ body {
 
   #header .header-text {
     font-size: 22px;
-    margin-top: 40%;
     text-align: center;
   }
 
@@ -581,6 +582,7 @@ body {
 
   #header .container {
     padding-top: 110px; /* Nav wraps to two rows (100px) on small screens */
+    padding-bottom: 30vh;
   }
 
   #about, #experience, #projects, #contact {
