@@ -113,9 +113,11 @@ body {
     bottom: -8px;
 }
 
-#header nav ul li a:hover::after {
-    width: 100%;
-    transition: 0.5s;
+@media (hover: hover) { /* Only on devices with a mouse, so effects don't stick after a tap */
+  #header nav ul li a:hover::after {
+      width: 100%;
+      transition: 0.5s;
+  }
 }
 
 #header .header-text h1 {
@@ -145,9 +147,11 @@ body {
   font-size: 30px;
 }
 
-#header .icons i:hover {
-  color: #6fa8dc;
-  transform: scale(1.2);
+@media (hover: hover) {
+  #header .icons i:hover {
+    color: #6fa8dc;
+    transform: scale(1.2);
+  }
 }
 
 #header .resume-icon {
@@ -162,9 +166,11 @@ body {
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-#header .resume-icon:hover {
-  background-color: #6fa8dc;
-  transform: scale(1.2);
+@media (hover: hover) {
+  #header .resume-icon:hover {
+    background-color: #6fa8dc;
+    transform: scale(1.2);
+  }
 }
 
 /* About */
@@ -228,8 +234,10 @@ body {
   cursor: pointer;
 }
 
-.experience-item img:hover {
-  transform: scale(1.1);
+@media (hover: hover) {
+  .experience-item img:hover {
+    transform: scale(1.1);
+  }
 }
 
 .experience-details {
@@ -291,8 +299,10 @@ body {
   transition: transform 0.3s ease;
 }
 
-.project-item img:hover {
-  transform: scale(1.2);
+@media (hover: hover) {
+  .project-item img:hover {
+    transform: scale(1.2);
+  }
 }
 
 .project-item h2 {
@@ -367,9 +377,11 @@ body {
   margin-top: 10px;
 }
 
-.modal a:hover {
-  color: #6fa8dc;
-  transform: scale(1.3);
+@media (hover: hover) {
+  .modal a:hover {
+    color: #6fa8dc;
+    transform: scale(1.3);
+  }
 }
 
 /* Contact */
@@ -424,8 +436,10 @@ body {
   font-weight: 600;
 }
 
-#contact form .btn2:hover {
-  transform: scale(1.2);
+@media (hover: hover) {
+  #contact form .btn2:hover {
+    transform: scale(1.2);
+  }
 }
 
 .hidden {
