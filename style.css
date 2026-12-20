@@ -653,7 +653,7 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   #sidebar {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 2.75rem; /* Name, links, then page tabs, grouped in the middle (see the margins below) */
     position: fixed;
     top: 0;
     left: 0;
@@ -664,6 +664,16 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     border-right: 1px solid rgba(255, 255, 255, 0.07);
     z-index: 999; /* Below modals (1000) */
     overflow-y: auto;
+  }
+
+  /* Auto margins centre the group vertically but, unlike justify-content, never push the top out of
+     reach when the window is too short to fit it */
+  #sidebar > :first-child {
+    margin-top: auto;
+  }
+
+  #sidebar > :last-child {
+    margin-bottom: auto;
   }
 
   .sb-name {
