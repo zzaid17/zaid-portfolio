@@ -28,8 +28,8 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(111, 168, 220, 0.16), transparent 70%),
-      linear-gradient(to top right, rgba(10, 32, 66, 0.55) 0%, rgba(22, 58, 104, 0.22) 50%, rgba(111, 168, 220, 0.10) 100%);
+      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(111, 168, 220, 0.05), transparent 70%),
+      linear-gradient(to top right, rgba(10, 32, 66, 0.2) 0%, rgba(22, 58, 104, 0.05) 50%, rgba(111, 168, 220, 0.15) 100%);
 }
 
 #home {
