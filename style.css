@@ -18,7 +18,7 @@ body {
     color: #fff;
 }
 
-#header {
+#home {
     position: relative;
     width: 100%;
     min-height: 100vh; /* At least one screen tall, but grows if the content needs more room (zoomed in, short screens) */
@@ -28,7 +28,7 @@ body {
     background-color: #000;
 }
 
-#header::before {
+#home::before {
     content: "";
     position: absolute;
     top: 0;
@@ -42,7 +42,7 @@ body {
     z-index: 0;
 }
 
-#header .header-text {
+#home .header-text {
     position: relative;
     z-index: 1;
     font-size: clamp(20px, 1rem + 1vw, 30px); /* Scales with the window, 30px on desktop */
@@ -56,7 +56,7 @@ body {
     padding: 10px max(10%, calc((100% - 1200px) / 2));
 }
 
-#header nav {
+#home nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -70,13 +70,13 @@ body {
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-#header nav.scrolled { /* Background fades in once the user scrolls past the top (see nav.js) */
+#home nav.scrolled { /* Background fades in once the user scrolls past the top (see nav.js) */
     background-color: rgba(8, 8, 8, 0.9);
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
-#header .container {
+#home .container {
     /* Vertically center the header text in the space below the nav; the larger bottom padding keeps it
        sitting a little above center */
     flex: 1;
@@ -91,20 +91,20 @@ body {
     scroll-margin-top: 70px; /* Keep section titles from landing under the fixed nav */
 }
 
-#header nav ul li {
+#home nav ul li {
     display: inline-block;
     list-style: none;
     margin: 10px 20px;
 }
 
-#header nav ul li a {
+#home nav ul li a {
     color: #fff;
     text-decoration: none;
     font-size: 20px;
     position: relative;
 }
 
-#header nav ul li a::after {
+#home nav ul li a::after {
     content: '';
     width: 0;
     height: 5px;
@@ -115,33 +115,33 @@ body {
 }
 
 @media (hover: hover) { /* Only on devices with a mouse, so effects don't stick after a tap */
-  #header nav ul li a:hover::after {
+  #home nav ul li a:hover::after {
       width: 100%;
       transition: 0.5s;
   }
 }
 
-#header .header-text h1 {
+#home .header-text h1 {
     font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
     margin-top: 20px;
 }
 
-#header .header-text h1 span {
+#home .header-text h1 span {
     color: #6fa8dc;
 }
 
-#header .icons {
+#home .icons {
   margin-top: 10px;
   display: inline-flex;
 }
 
-#header .icons a {
+#home .icons a {
   text-decoration: none;
   color: #ffffff;
   display: inline-flex;
 }
 
-#header .icons i {
+#home .icons i {
   cursor: pointer;
   margin-right: 10px;
   transition: background-color 0.3s ease, transform 0.3s ease;
@@ -149,13 +149,13 @@ body {
 }
 
 @media (hover: hover) {
-  #header .icons i:hover {
+  #home .icons i:hover {
     color: #6fa8dc;
     transform: scale(1.2);
   }
 }
 
-#header .resume-icon {
+#home .resume-icon {
   padding: 0.2rem 0.5rem;
   background-color: #ffffff;
   color: #073b5b;
@@ -168,7 +168,7 @@ body {
 }
 
 @media (hover: hover) {
-  #header .resume-icon:hover {
+  #home .resume-icon:hover {
     background-color: #6fa8dc;
     transform: scale(1.2);
   }
@@ -553,15 +553,15 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     padding: 10px 5%;
   }
 
-  #header .header-text {
+  #home .header-text {
     text-align: center;
   }
 
-  #header .icons a {
+  #home .icons a {
     display: inline;
   }
 
-  #header nav ul {
+  #home nav ul {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -569,26 +569,26 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     justify-content: center;
   }
 
-  #header nav {
+  #home nav {
     /* One compact row of links, so the fixed nav doesn't cover much of a phone screen */
     padding: 8px 0;
     justify-content: center;
   }
 
-  #header nav ul {
+  #home nav ul {
     width: 100%;
     justify-content: space-evenly;
   }
 
-  #header nav ul li {
+  #home nav ul li {
     margin: 6px 4px;
   }
 
-  #header nav ul li a {
+  #home nav ul li a {
     font-size: clamp(15px, 3.8vw, 18px);
   }
 
-  #header .container {
+  #home .container {
     padding-bottom: 30vh;
   }
 
@@ -626,11 +626,261 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 /* Very narrow phones (e.g. 320px): the nav wraps to two rows */
 
 @media (max-width: 340px) {
-  #header .container {
+  #home .container {
     padding-top: 100px;
   }
 
   #about, #experience, #projects, #contact {
     scroll-margin-top: 100px;
+  }
+}
+
+/* Sidebar + pages layout (desktop)
+   A sidebar on the left (20%) holds the page links, LinkedIn, GitHub and the resume. Pages open one at a
+   time in the panel on the right (80%); pages.js adds the "paged" class to <body> to switch this on.
+   Phones and tablets keep the single scrolling page with the top nav. */
+
+#sidebar,
+.next-page {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --sb: clamp(200px, 20%, 320px);
+  }
+
+  #sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sb);
+    padding: 48px 28px 40px 32px;
+    background: #0e0e0e;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    z-index: 999; /* Below modals (1000) */
+    overflow-y: auto;
+  }
+
+  .sb-name {
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(24px, 1rem + 0.8vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .sb-name span {
+    color: #6fa8dc;
+  }
+
+  .sb-nav ul {
+    list-style: none;
+  }
+
+  .sb-nav a {
+    display: block;
+    padding: 9px 0 9px 16px;
+    border-left: 3px solid rgba(255, 255, 255, 0.1);
+    color: #9a9a9a;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sb-nav a.active {
+    color: #fff;
+    font-weight: 500;
+    border-left-color: #6fa8dc;
+  }
+
+  @media (hover: hover) {
+    .sb-nav a:hover {
+      color: #fff;
+    }
+  }
+
+  .sb-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .sb-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 26px;
+    display: inline-flex;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .sb-links .sb-resume {
+    padding: 0.2rem 0.6rem;
+    background: #fff;
+    color: #073b5b;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .sb-links a:hover {
+      color: #6fa8dc;
+      transform: scale(1.15);
+    }
+
+    .sb-links .sb-resume:hover {
+      color: #073b5b;
+      background: #6fa8dc;
+    }
+  }
+
+  /* The sidebar replaces the top nav and the home page links */
+  #home nav,
+  #home .icons {
+    display: none;
+  }
+
+  #home .container {
+    padding-top: 10px;
+  }
+
+  #pages {
+    margin-left: var(--sb);
+  }
+
+  /* Projects: let the cards shrink a little more so all five still fit in one row beside the sidebar */
+  .project-row {
+    gap: 1.5rem;
+  }
+
+  .project-item {
+    min-width: 150px;
+  }
+
+  /* Paged mode: one page at a time, each scrolling on its own */
+  body.paged {
+    overflow: hidden;
+  }
+
+  .paged #pages {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: var(--sb);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .paged .page {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0 0;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.65s;
+  }
+
+  .paged #home {
+    padding: 0;
+  }
+
+  .paged .page.before {
+    transform: translateY(-100%);
+  }
+
+  .paged .page.active {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+  }
+
+  .paged.no-anim .page {
+    transition: none;
+  }
+
+  .paged .page:focus {
+    outline: none;
+  }
+
+  /* Centre short pages in the panel; long ones start at the top and scroll */
+  .paged .page > :first-child {
+    margin-top: auto;
+  }
+
+  .paged .page:last-child > :last-child {
+    margin-bottom: auto;
+    padding-bottom: 40px;
+  }
+
+  /* "Next: ..." at the bottom of each page; its bar fills as the user keeps scrolling past the end */
+  .paged .next-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    margin-top: auto;
+    padding: 36px 20px 22px;
+    background: none;
+    border: 0;
+    color: #8a8a8a;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: color 0.2s ease;
+  }
+
+  .next-page i {
+    font-size: 14px;
+    animation: np-bounce 2s ease-in-out infinite;
+  }
+
+  .np-bar {
+    width: 90px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .np-bar span {
+    display: block;
+    height: 100%;
+    background: #6fa8dc;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+
+  @media (hover: hover) {
+    .paged .next-page:hover {
+      color: #6fa8dc;
+    }
+  }
+
+  @keyframes np-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paged .page,
+  .next-page i {
+    transition: none !important;
+    animation: none !important;
   }
 }

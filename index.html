@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zaid Hoda</title>
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=22">
     <link rel="icon" href="/files/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/files/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/files/favicon/favicon-16x16.png">
@@ -15,12 +15,33 @@
 </head>
 <body>
 
+<!-- Sidebar (desktop): jump between pages and reach the main links from anywhere -->
+<aside id="sidebar">
+  <a href="#home" class="sb-name">Zaid <span>Hoda</span></a>
+  <nav class="sb-nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="sb-links">
+    <a href="https://www.linkedin.com/in/zaidhoda/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://github.com/zzaid17" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="files/Zaid_Hoda_Resume.pdf" target="_blank" class="sb-resume">Resume</a>
+  </div>
+</aside>
+
+<main id="pages">
+
 <!-- Home -->
-<div id="header">
+<div id="home" class="page">
     <div class="container">
         <nav>
             <ul>
-                <li><a href="#header">Home</a></li>
+                <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -40,7 +61,7 @@
 </div>
 
 <!-- About -->
-<div id="about">
+<div id="about" class="page">
   <div class="container">
       <img src="files/zaid.jpg">
       <div id="about-text">
@@ -76,7 +97,7 @@
 </div>
 
 <!-- Experience -->
-<div id="experience">
+<div id="experience" class="page">
   <div class="container">
     <h1 class="sub-title">Experience</h1>
 
@@ -176,7 +197,7 @@
 </div>
 
 <!-- Projects -->
-<div id="projects">
+<div id="projects" class="page">
   <div class="container">
     <h1 class="sub-title">Projects</h1>
 
@@ -208,6 +229,26 @@
     </div>
   </div>
 </div>
+
+<!-- Contact -->
+<div id="contact" class="page">
+    <h1 class ="sub-title">Contact Me</h1>
+
+    <!-- Success and Error Message -->
+    <div id="success-message" class="hidden">Form submitted successfully!</div>
+    <div id="error-message" class="hidden">Error submitting form. Please try again later.</div>
+
+    <div class="contact">
+      <form action="" id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="6" placeholder="Your Message"></textarea>
+        <button type="submit" class="btn btn2">Submit</button>
+      </form>
+  </div>
+</div>
+
+</main>
 
 <!-- Modals -->
 
@@ -287,28 +328,10 @@
   </div>
 </div>
 
-
-<!-- Contact -->
-<div id="contact">
-    <h1 class ="sub-title">Contact Me</h1>
-
-    <!-- Success and Error Message -->
-    <div id="success-message" class="hidden">Form submitted successfully!</div>
-    <div id="error-message" class="hidden">Error submitting form. Please try again later.</div>
-
-    <div class="contact">
-      <form action="" id="contactForm">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea id="message" rows="6" placeholder="Your Message"></textarea>
-        <button type="submit" class="btn btn2">Submit</button>
-      </form>
-  </div>
-</div>
-
 <script type="module" src="contactForm.js"></script>
 <script type="module" src="popup.js?v=2"></script>
-<script type="module" src="nav.js"></script>
+<script type="module" src="nav.js?v=2"></script>
+<script type="module" src="pages.js"></script>
 
 </body>
 </html>
