@@ -659,7 +659,7 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     left: 0;
     bottom: 0;
     width: var(--sb);
-    padding: 48px 28px 40px 32px;
+    padding: 48px clamp(16px, 2vw, 28px) 40px clamp(20px, 2.2vw, 32px); /* Less side padding on narrower windows so the name stays on one line */
     background: #0e0e0e;
     border-right: 1px solid rgba(255, 255, 255, 0.07);
     z-index: 999; /* Below modals (1000) */
@@ -679,9 +679,10 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   .sb-name {
     color: #fff;
     text-decoration: none;
-    font-size: clamp(24px, 1rem + 0.8vw, 32px);
+    font-size: clamp(28px, 1rem + 1.2vw, 40px);
     font-weight: 600;
     line-height: 1.2;
+    margin-bottom: -1.25rem; /* Sits closer to the links below than the 2.75rem gap between other groups */
   }
 
   .sb-name span {
@@ -718,13 +719,13 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
   }
 
   .sb-links a {
     color: #fff;
     text-decoration: none;
-    font-size: 26px;
+    font-size: clamp(22px, 1.8vw, 26px);
     display: inline-flex;
     transition: color 0.3s ease, transform 0.3s ease;
   }
@@ -733,7 +734,7 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     padding: 0.2rem 0.6rem;
     background: #fff;
     color: #073b5b;
-    font-size: 16px;
+    font-size: clamp(14px, 1.2vw, 16px);
     font-weight: 600;
     border-radius: 8px;
     transition: background-color 0.3s ease, transform 0.3s ease;
