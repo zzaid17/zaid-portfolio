@@ -18,6 +18,20 @@ body {
     color: #fff;
 }
 
+/* Blue tint over the black background: deep navy in the bottom left rising to a soft light blue in the
+   top right. It's a fixed layer behind everything, so it stays put while scrolling (also on phones,
+   which ignore background-attachment: fixed). Home covers it with its own Calgary background. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(111, 168, 220, 0.16), transparent 70%),
+      linear-gradient(to top right, rgba(10, 32, 66, 0.55) 0%, rgba(22, 58, 104, 0.22) 50%, rgba(111, 168, 220, 0.10) 100%);
+}
+
 #home {
     position: relative;
     width: 100%;
