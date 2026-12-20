@@ -248,9 +248,38 @@ body::before {
 
 .tl-item {
   display: grid;
-  grid-template-columns: var(--logo) 1fr;
+  grid-template-columns: var(--logo) minmax(0, 1fr);
   gap: var(--gap);
   position: relative;
+}
+
+/* Photos for a role. On narrower screens they sit under the text; on wide screens they get their own
+   column on the right (see the min-width: 1200px rule further down) */
+.tl-photos {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 420px;
+}
+
+.tl-photos figure {
+  margin: 0;
+}
+
+.tl-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 168, 220, 0.35);
+}
+
+.tl-photos figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #9fb7cc;
+  text-align: center;
 }
 
 .tl-item + .tl-item {
@@ -907,5 +936,25 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   .next-page i {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Wide screens: text on the left, photos in a column on the right. Every company keeps the same text
+   width, so the right column is ready for photos as they're added. Experience gets the same wider
+   content area as Projects, so the text column doesn't get too narrow. */
+@media (min-width: 1200px) {
+  #experience .container {
+    padding: 10px max(5%, calc((100% - 1300px) / 2));
+  }
+
+  .tl-item {
+    grid-template-columns: var(--logo) minmax(0, 1fr) clamp(260px, 30%, 360px);
+  }
+
+  .tl-photos {
+    grid-column: 3;
+    grid-row: 1;
+    max-width: none;
+    padding-top: 0.4rem; /* Line the top of the first photo up with the company name */
   }
 }
