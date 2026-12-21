@@ -471,9 +471,12 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 }
 
 .modal-content .close {
-  position: absolute;
-  top: 10px;
-  right: 15px;
+  /* Top right of the popup, and stays there while a long popup scrolls */
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: -20px -20px 0 0; /* Into the popup's padding, so it doesn't push the title over */
+  z-index: 1;
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
@@ -692,6 +695,10 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 
   .modal-content {
     padding: 20px 15px;
+  }
+
+  .modal-content .close {
+    margin: -12px -8px 0 0; /* Matches the smaller padding here */
   }
 
   .modal-content h2 {
