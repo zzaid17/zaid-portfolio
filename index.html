@@ -226,27 +226,27 @@
 
     <div class="project-row">
       <div class="project-item">
-        <img src="../files/project_previews/battery.png" class="project-image" data-modal="modal6">
+        <img src="../files/project_previews/battery.png" class="project-image" data-modal="modal1">
         <h2>CellForge (Capstone)</h2>
       </div>
 
       <div class="project-item">
-        <img src="../files/project_previews/brain.png" class="project-image" data-modal="modal3">
+        <img src="../files/project_previews/brain.png" class="project-image" data-modal="modal2">
         <h2>BioHack 2025</h2>
       </div>
     
       <div class="project-item">
-        <img src="../files/project_previews/trash.png" class="project-image" data-modal="modal4">
+        <img src="../files/project_previews/trash.png" class="project-image" data-modal="modal3">
         <h2>TrashAuto</h2>
       </div>
 
       <div class="project-item">
-        <img src="../files/project_previews/console.png" class="project-image" data-modal="modal5">
+        <img src="../files/project_previews/console.png" class="project-image" data-modal="modal4">
         <h2>Retro Video Game Console</h2>
       </div>
 
       <div class="project-item">
-        <img src="../files/project_previews/website.png" class="project-image" data-modal="modal2">
+        <img src="../files/project_previews/website.png" class="project-image" data-modal="modal5">
         <h2>Portfolio Website</h2>
       </div>
     </div>
@@ -275,21 +275,24 @@
 
 <!-- Modals -->
 
-<div id="modal2" class="modal">
+<div id="modal1" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
-    <h2>Personal Portfolio Website</h2>
-    <p>This personal portfolio website showcases my skills, projects, and experience. It was created using HTML, CSS, and JavaScript for a 
-      responsive and interactive design on the front end, and integrates Firebase on the back end to handle incoming data from the contact 
-      form. I maintained a GitHub repository for version control and deployed the project on GitHub pages, connecting the site to a Cloudflare 
-      domain.</p><br>
-    <b><img src="../files/project_images/website.png" alt="Portfolio Website" class="project-image"></b>
-    <a href="https://github.com/zzaid17/zzaid17.github.io" target="_blank" aria-label="GitHub Repository">
+    <h2>CellForge</h2>
+    <p>CellForge is my electrical engineering capstone project: an open-source, ESP32-based charger and analyzer 
+      that tests four 18650 lithium-ion cells at once. The goal is to refurbish used cells so that they can be packaged into new battery
+      packs and reused. Each bay fully charges a cell with a TP5100 charger, drains it through a
+      constant-current load to calculate its capacity (plus its internal resistance), and then charges it back up.
+      INA219 and ADS1115 sensors track voltage, current and temperature. My main responsibility is firmware development, which is implemented
+      as 4 separate state machines (one for each bay) on a 100 ms FreeRTOS loop, with continuous monitoring of voltage, current, and temperature
+      for fault detection and cell protection. Results and live data are sent over Wi-Fi to an ASP.NET backend and Azure SQL database, 
+      allowing users to register cells and track bay information from a web dashboard.</p>
+    <a href="https://github.com/ENEL-500-CellForge/ENEL-500-CellForge-Embedded" target="_blank" aria-label="GitHub Repository">
       <i class="fa-brands fa-github"></i></a>
   </div>
 </div>
 
-<div id="modal3" class="modal">
+<div id="modal2" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
     <h2>Disease Prediction App - 1st @ BioHack 2025</h2>
@@ -305,7 +308,7 @@
   </div>
 </div>
 
-<div id="modal4" class="modal">
+<div id="modal3" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
     <h2>TrashAuto - Garbage Collection Robot</h2>
@@ -318,7 +321,7 @@
   </div>
 </div>
 
-<div id="modal5" class="modal">
+<div id="modal4" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
     <h2>Retro Video Game Console</h2>
@@ -334,19 +337,16 @@
   </div>
 </div>
 
-<div id="modal6" class="modal">
+<div id="modal5" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
-    <h2>CellForge</h2>
-    <p>CellForge is my electrical engineering capstone project: an open-source, ESP32-based charger and analyzer 
-      that tests four 18650 lithium-ion cells at once. The goal is to refurbish used cells so that they can be packaged into new battery
-      packs and reused. Each bay fully charges a cell with a TP5100 charger, drains it through a
-      constant-current load to calculate its capacity (plus its internal resistance), and then charges it back up.
-      INA219 and ADS1115 sensors track voltage, current and temperature. My main responsibility is firmware development, which is implemented
-      as 4 separate state machines (one for each bay) on a 100 ms FreeRTOS loop, with continuous monitoring of voltage, current, and temperature
-      for fault detection and cell protection. Results and live data are sent over Wi-Fi to an ASP.NET backend and Azure SQL database, 
-      allowing users to register cells and track bay information from a web dashboard.</p>
-    <a href="https://github.com/ENEL-500-CellForge/ENEL-500-CellForge-Embedded" target="_blank" aria-label="GitHub Repository">
+    <h2>Personal Portfolio Website</h2>
+    <p>This personal portfolio website showcases my skills, projects, and experience. It was created using HTML, CSS, and JavaScript for a 
+      responsive and interactive design on the front end, and integrates Firebase on the back end to handle incoming data from the contact 
+      form. I maintained a GitHub repository for version control and deployed the project on GitHub pages, connecting the site to a Cloudflare 
+      domain.</p><br>
+    <b><img src="../files/project_images/website.png" alt="Portfolio Website" class="project-image"></b>
+    <a href="https://github.com/zzaid17/zzaid17.github.io" target="_blank" aria-label="GitHub Repository">
       <i class="fa-brands fa-github"></i></a>
   </div>
 </div>
