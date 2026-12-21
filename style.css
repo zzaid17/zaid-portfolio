@@ -749,12 +749,16 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   margin-top: 40px;
 }
 
+/* The form's column, beside the multimeter on wide screens */
+#contact .contact-form {
+  width: min(520px, 90%); /* Same width as the success/error messages */
+  margin: 0 auto;
+}
+
 #contact .contact form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(520px, 90%); /* Same width as the success/error messages */
-  margin: 0 auto;
 }
 
 #contact form input, #contact form textarea {
@@ -794,6 +798,70 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 @media (hover: hover) {
   #contact form .btn2:hover {
     transform: scale(1.2);
+  }
+}
+
+/* 3D multimeter beside the contact form (js/multimeter.js). Desktop only for now: hidden below
+   1200px, where Three.js isn't loaded at all. */
+.multimeter {
+  display: none;
+}
+
+.mm-live { /* Announces dial changes to screen readers */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 1200px) {
+  #contact .contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(32px, 4vw, 72px);
+  }
+
+  #contact .contact-form {
+    flex: 0 1 480px;
+    width: auto;
+    margin: 0;
+  }
+
+  .multimeter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 340px;
+    position: relative;
+    border-radius: 16px;
+    outline: none;
+  }
+
+  .multimeter canvas {
+    display: block;
+    width: 340px;
+    height: 470px;
+    cursor: grab;
+    touch-action: none; /* Dragging spins the meter instead of scrolling */
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .multimeter.ready canvas {
+    opacity: 1;
+  }
+
+  .mm-hint {
+    font-size: 13px;
+    color: #8a9bb0;
+    margin-top: 4px;
+  }
+
+  .multimeter:focus-visible {
+    outline: 2px solid #6fa8dc;
+    outline-offset: 4px;
   }
 }
 

@@ -29,6 +29,10 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   - `style.css` centres the last page with `.page:last-child`, so don't append elements after the
     pages inside `#pages` (prepend them instead).
 - `js/popup.js`: project drawers. `js/contactForm.js`: contact form.
+- `js/multimeter.js`: 3D multimeter beside the contact form, built from shapes with Three.js
+  (loaded from jsDelivr only when Contact is on screen at 1200px and up; hidden below that for
+  now). Elements that handle their own keys and drags carry `data-own-input`, which `js/pages.js`
+  leaves alone.
 - Experience uses a timeline (`.timeline`, `.tl-item`, `.tl-role`), with an optional
   photo column (`.tl-photos`) shown at 1200px and up.
 - Images live in `images/`, one folder per section: `home/`, `about/`, and `experience/` and
@@ -64,6 +68,8 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   Run it with `--headless=new`, and either `--screenshot` or `--dump-dom` on a temporary page that
   loads the site in an iframe and scripts it (delete the page afterwards).
 - Headless quirks:
+  - WebGL needs `--use-angle=swiftshader --enable-unsafe-swiftshader`. The 3D canvas is sometimes
+    missing from screenshots even though it rendered.
   - With `--virtual-time-budget`, scroll events don't fire; dispatch them by hand.
   - Screenshots with a drawer open sometimes come out without the drawer; check the DOM state before
     assuming a bug.

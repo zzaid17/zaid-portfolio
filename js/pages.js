@@ -156,6 +156,7 @@ let touchFromTop = false;
 function onTouchStart(e) {
   touchY = null;
   if (!enabled || document.body.classList.contains('modal-open')) return;
+  if (e.target.closest('[data-own-input]')) return; // Dragging the multimeter isn't a page swipe
   const page = pages[current];
   touchY = e.touches[0].clientY;
   touchFromBottom = atBottom(page);
@@ -173,7 +174,8 @@ function onTouchEnd(e) {
 // Page Down / Space / arrows at the end of a page move to the next one
 function onKey(e) {
   if (!enabled || document.body.classList.contains('modal-open')) return;
-  if (e.target.closest('input, textarea, select, button, [contenteditable]')) return;
+  // Elements marked data-own-input (the multimeter) use these keys themselves
+  if (e.target.closest('input, textarea, select, button, [contenteditable], [data-own-input]')) return;
   const page = pages[current];
   if (['PageDown', 'ArrowDown', ' '].includes(e.key) && atBottom(page) && current < pages.length - 1) {
     e.preventDefault();

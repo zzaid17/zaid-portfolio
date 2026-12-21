@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zaid Hoda</title>
-    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="style.css?v=46">
     <link rel="icon" href="/files/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/files/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/files/favicon/favicon-16x16.png">
@@ -300,12 +300,22 @@
     <div id="error-message" class="hidden">Error submitting form. Please try again later.</div>
 
     <div class="contact">
-      <form action="" id="contactForm">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea id="message" rows="6" placeholder="Your Message"></textarea>
-        <button type="submit" class="btn btn2">Submit</button>
-      </form>
+      <div class="contact-form">
+        <form action="" id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <textarea id="message" rows="6" placeholder="Your Message"></textarea>
+          <button type="submit" class="btn btn2">Submit</button>
+        </form>
+      </div>
+
+      <!-- 3D multimeter (js/multimeter.js), desktop only for now -->
+      <div id="multimeter" class="multimeter" tabindex="0" data-own-input role="application"
+           aria-label="Interactive 3D multimeter. Drag or use the arrow keys to spin it, Enter to turn the dial, and hold Space to touch the probes together.">
+        <canvas></canvas>
+        <p class="mm-hint">Drag to spin &middot; Click the dial &middot; Hold a probe</p>
+        <span class="mm-live" aria-live="polite"></span>
+      </div>
   </div>
 </div>
 
@@ -471,7 +481,8 @@
 <script type="module" src="js/contactForm.js"></script>
 <script type="module" src="js/popup.js?v=5"></script>
 <script type="module" src="js/nav.js?v=2"></script>
-<script type="module" src="js/pages.js?v=4"></script>
+<script type="module" src="js/pages.js?v=5"></script>
+<script type="module" src="js/multimeter.js?v=3"></script>
 
 </body>
 </html>
