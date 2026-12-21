@@ -389,6 +389,31 @@ h2 + .tl-desc {
   margin-bottom: 1.75rem;
 }
 
+/* Group headings ("Research projects", "Other projects"), centered between two thin lines */
+.project-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb7cc;
+}
+
+.project-group::before,
+.project-group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.project-row + .project-group {
+  margin-top: 2.75rem;
+}
+
 /* Cards: five to a row on wide screens, four on laptops and three on tablets, never wider than 240px, with a short
    row centered. On phones each card becomes a compact row with a thumbnail (see max-width: 599px). */
 .project-row {

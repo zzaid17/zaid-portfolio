@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zaid Hoda</title>
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
     <link rel="icon" href="/files/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/files/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/files/favicon/favicon-16x16.png">
@@ -224,17 +224,9 @@
   <div class="container">
     <h1 class="sub-title">Projects</h1>
 
+    <h2 class="project-group">Research projects</h2>
     <div class="project-row">
       <button type="button" class="project-card" data-modal="modal1">
-        <span class="pc-image"><img src="files/project_previews/battery.png" alt=""></span>
-        <span class="pc-body">
-          <span class="pc-kicker">Capstone project</span>
-          <span class="pc-title">CellForge</span>
-          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </span>
-      </button>
-
-      <button type="button" class="project-card" data-modal="modal2">
         <span class="pc-image"><img src="files/project_previews/hand.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Research project</span>
@@ -243,11 +235,23 @@
         </span>
       </button>
 
-      <button type="button" class="project-card" data-modal="modal3">
+      <button type="button" class="project-card" data-modal="modal2">
         <span class="pc-image"><img src="files/project_previews/robot.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Research project</span>
           <span class="pc-title">Humanoid Robot</span>
+          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
+    </div>
+
+    <h2 class="project-group">Other projects</h2>
+    <div class="project-row">
+      <button type="button" class="project-card" data-modal="modal3">
+        <span class="pc-image"><img src="files/project_previews/battery.png" alt=""></span>
+        <span class="pc-body">
+          <span class="pc-kicker">Capstone project</span>
+          <span class="pc-title">CellForge</span>
           <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </span>
       </button>
@@ -317,30 +321,6 @@
   <div class="modal-content">
     <div class="modal-head">
       <div>
-        <p class="modal-kicker">Capstone project</p>
-        <h2>CellForge</h2>
-      </div>
-      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    </div>
-    <div class="modal-body">
-      <p>CellForge is my electrical engineering capstone project: an open-source, ESP32-based charger and analyzer 
-      that tests four 18650 lithium-ion cells at once. The goal is to refurbish used cells so that they can be packaged into new battery
-      packs and reused. Each bay fully charges a cell with a TP5100 charger, drains it through a
-      constant-current load to calculate its capacity (plus its internal resistance), and then charges it back up.
-      INA219 and ADS1115 sensors track voltage, current and temperature. My main responsibility is firmware development, which is implemented
-      as 4 separate state machines (one for each bay) on a 100 ms FreeRTOS loop, with continuous monitoring of voltage, current, and temperature
-      for fault detection and cell protection. Results and live data are sent over Wi-Fi to an ASP.NET backend and Azure SQL database, 
-      allowing users to register cells and track bay information from a web dashboard.</p>
-      <a class="modal-link" href="https://github.com/ENEL-500-CellForge/ENEL-500-CellForge-Embedded" target="_blank">
-        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
-    </div>
-  </div>
-</div>
-
-<div id="modal2" class="modal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <div>
         <p class="modal-kicker">Research project</p>
         <h2>Fatigue-Aware Prosthetic Recalibration</h2>
       </div>
@@ -361,7 +341,7 @@
   </div>
 </div>
 
-<div id="modal3" class="modal">
+<div id="modal2" class="modal">
   <div class="modal-content">
     <div class="modal-head">
       <div>
@@ -378,6 +358,30 @@
       <p>Since the project would carry on after my internship, I also documented the full setup, along with the
       issues still left to solve, so the next students could pick up where I left off.</p>
       <a class="modal-link" href="https://github.com/zzaid17/humanoid-robot-project" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
+        <p class="modal-kicker">Capstone project</p>
+        <h2>CellForge</h2>
+      </div>
+      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal-body">
+      <p>CellForge is my electrical engineering capstone project: an open-source, ESP32-based charger and analyzer 
+      that tests four 18650 lithium-ion cells at once. The goal is to refurbish used cells so that they can be packaged into new battery
+      packs and reused. Each bay fully charges a cell with a TP5100 charger, drains it through a
+      constant-current load to calculate its capacity (plus its internal resistance), and then charges it back up.
+      INA219 and ADS1115 sensors track voltage, current and temperature. My main responsibility is firmware development, which is implemented
+      as 4 separate state machines (one for each bay) on a 100 ms FreeRTOS loop, with continuous monitoring of voltage, current, and temperature
+      for fault detection and cell protection. Results and live data are sent over Wi-Fi to an ASP.NET backend and Azure SQL database, 
+      allowing users to register cells and track bay information from a web dashboard.</p>
+      <a class="modal-link" href="https://github.com/ENEL-500-CellForge/ENEL-500-CellForge-Embedded" target="_blank">
         <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
     </div>
   </div>
