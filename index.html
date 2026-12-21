@@ -244,6 +244,15 @@
       </button>
 
       <button type="button" class="project-card" data-modal="modal3">
+        <span class="pc-image"><img src="files/project_previews/website.jpg" alt=""></span>
+        <span class="pc-body">
+          <span class="pc-kicker">Personal project</span>
+          <span class="pc-title">Portfolio Website</span>
+          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
+
+      <button type="button" class="project-card" data-modal="modal4">
         <span class="pc-image"><img src="files/project_previews/trash.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Course project</span>
@@ -252,20 +261,11 @@
         </span>
       </button>
 
-      <button type="button" class="project-card" data-modal="modal4">
+      <button type="button" class="project-card" data-modal="modal5">
         <span class="pc-image"><img src="files/project_previews/console.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Course project</span>
           <span class="pc-title">Retro Video Game Console</span>
-          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </span>
-      </button>
-
-      <button type="button" class="project-card" data-modal="modal5">
-        <span class="pc-image"><img src="files/project_previews/website.jpg" alt=""></span>
-        <span class="pc-body">
-          <span class="pc-kicker">Personal project</span>
-          <span class="pc-title">Portfolio Website</span>
           <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </span>
       </button>
@@ -346,6 +346,27 @@
   <div class="modal-content">
     <div class="modal-head">
       <div>
+        <p class="modal-kicker">Personal project</p>
+        <h2>Personal Portfolio Website</h2>
+      </div>
+      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal-body">
+      <img class="modal-image" src="files/project_images/website.jpg" alt="Portfolio Website">
+      <p>This personal portfolio website showcases my skills, projects, and experience. It was created using HTML, CSS, and JavaScript for a 
+      responsive and interactive design on the front end, and integrates Firebase on the back end to handle incoming data from the contact 
+      form. I maintained a GitHub repository for version control and deployed the project on GitHub pages, connecting the site to a Cloudflare 
+      domain.</p>
+      <a class="modal-link" href="https://github.com/zzaid17/zzaid17.github.io" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal4" class="modal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
         <p class="modal-kicker">Course project</p>
         <h2>TrashAuto - Garbage Collection Robot</h2>
       </div>
@@ -362,7 +383,7 @@
   </div>
 </div>
 
-<div id="modal4" class="modal">
+<div id="modal5" class="modal">
   <div class="modal-content">
     <div class="modal-head">
       <div>
@@ -379,27 +400,6 @@
       level requires faster reaction times for the player to avoid getting eliminated. The console uses an MPU6050 gyroscope, for which I 
       developed custom Arduino code in C++ and also helped set up the required circuits. Our group pitched the design to students and TAs, and I 
       authored a comprehensive technical report on the project, for which we received a grade of 100%.</p>
-    </div>
-  </div>
-</div>
-
-<div id="modal5" class="modal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <div>
-        <p class="modal-kicker">Personal project</p>
-        <h2>Personal Portfolio Website</h2>
-      </div>
-      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    </div>
-    <div class="modal-body">
-      <img class="modal-image" src="files/project_images/website.jpg" alt="Portfolio Website">
-      <p>This personal portfolio website showcases my skills, projects, and experience. It was created using HTML, CSS, and JavaScript for a 
-      responsive and interactive design on the front end, and integrates Firebase on the back end to handle incoming data from the contact 
-      form. I maintained a GitHub repository for version control and deployed the project on GitHub pages, connecting the site to a Cloudflare 
-      domain.</p>
-      <a class="modal-link" href="https://github.com/zzaid17/zzaid17.github.io" target="_blank">
-        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
     </div>
   </div>
 </div>
