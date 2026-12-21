@@ -35,6 +35,32 @@ pages.slice(0, -1).forEach((page, i) => {
   page.appendChild(btn);
 });
 
+// The same shortcut in the top left of the panel, for long pages (like Experience) where the
+// button above is a long scroll away. It shows while the page's own Next button is out of view.
+const skip = document.createElement('button');
+skip.type = 'button';
+skip.className = 'skip-next';
+skip.innerHTML = '<span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+skip.addEventListener('click', () => show(current + 1, { history: 'push' }));
+// Placed before the pages, so the last page stays :last-child (style.css centres it with that)
+document.getElementById('pages').prepend(skip);
+
+function updateSkip() {
+  const page = pages[current];
+  const bottomBtn = page?.querySelector('.next-page');
+  // Visible once the bottom button's top edge is inside the panel
+  const bottomInView = bottomBtn &&
+    bottomBtn.getBoundingClientRect().top < page.getBoundingClientRect().bottom;
+  const visible = enabled && bottomBtn && !bottomInView;
+  skip.classList.toggle('visible', Boolean(visible));
+  skip.tabIndex = visible ? 0 : -1;
+  if (visible) skip.querySelector('span').textContent = `Next: ${label(pages[current + 1])}`;
+}
+
+pages.forEach((p) => p.addEventListener('scroll', () => p === pages[current] && updateSkip(), { passive: true }));
+window.addEventListener('resize', updateSkip);
+window.addEventListener('load', updateSkip); // Images change page heights once they arrive
+
 pages.forEach((p) => p.setAttribute('tabindex', '-1'));
 
 const indexFromHash = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
@@ -77,6 +103,7 @@ function show(i, { history: mode = null, landAtBottom = false } = {}) {
   edgeSince = 0;
 
   sidebarLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + ids[i]));
+  updateSkip();
 
   const url = '#' + ids[i];
   if (mode === 'push' && location.hash !== url) history.pushState(null, '', url);
@@ -182,6 +209,7 @@ function enable() {
 function disable() {
   const page = pages[current];
   enabled = false;
+  updateSkip();
   resetPush();
   document.body.classList.remove('paged');
   pages.forEach((p) => p.classList.remove('active', 'before'));
