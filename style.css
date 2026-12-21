@@ -346,6 +346,24 @@ body::before {
   margin: 0.2rem 0 0.6rem;
 }
 
+/* Several roles at one organization sharing one description: titles and dates listed together (each
+   later role still gets its dot on the timeline), followed by the description */
+.tl-role-list .tl-role + .tl-role {
+  margin-top: 0.9rem;
+}
+
+.tl-role-list .tl-date {
+  margin-bottom: 0;
+}
+
+.tl-desc {
+  margin-top: 0.9rem;
+}
+
+.tl-desc + .tl-desc {
+  margin-top: 1.2rem;
+}
+
 /* Projects */
 
 #projects {
