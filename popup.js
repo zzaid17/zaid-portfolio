@@ -38,3 +38,11 @@ modals.forEach((modal) => {
     }
   });
 });
+
+// Close the open modal with the Escape key
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  modals.forEach((modal) => {
+    if (modal.style.display === 'flex') closeModal(modal);
+  });
+});
