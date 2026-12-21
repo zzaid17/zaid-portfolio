@@ -477,6 +477,19 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+/* Keyboard focus: a ring around the focused project card or close button */
+.project-item img:focus-visible,
+.modal-content .close:focus-visible {
+  outline: 2px solid #6fa8dc;
+  outline-offset: 3px;
 }
 
 .modal-content img {

@@ -2,30 +2,50 @@
 const projectImages = document.querySelectorAll('.project-image');
 const modals = document.querySelectorAll('.modal');
 
+// The card that opened the current modal, so focus can go back to it on close
+let opener = null;
+
 // Show a modal and stop the page behind it from scrolling
-function openModal(modal) {
+function openModal(modal, from) {
+  opener = from;
   modal.style.display = 'flex';
   document.body.classList.add('modal-open');
+  modal.querySelector('.close').focus();
 }
 
 function closeModal(modal) {
   modal.style.display = 'none';
   document.body.classList.remove('modal-open');
+  if (opener) opener.focus({ preventScroll: true });
+  opener = null;
 }
 
-// Add event listener to each project image
+// Each project image opens its modal on click, or with Enter / Space from the keyboard
 projectImages.forEach((image) => {
-  image.addEventListener('click', () => {
-    const modalId = image.getAttribute('data-modal');
-    const modal = document.getElementById(modalId);
-    if (modal) {
-      openModal(modal);
+  const modal = document.getElementById(image.getAttribute('data-modal'));
+  if (!modal) return;
+
+  const title = image.closest('.project-item')?.querySelector('h2')?.textContent;
+  image.setAttribute('tabindex', '0');
+  image.setAttribute('role', 'button');
+  if (title) image.setAttribute('aria-label', title);
+
+  image.addEventListener('click', () => openModal(modal, image));
+  image.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openModal(modal, image);
     }
   });
 });
 
 // Add event listener to close buttons
 modals.forEach((modal) => {
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  const heading = modal.querySelector('h2');
+  if (heading) modal.setAttribute('aria-label', heading.textContent);
+
   const closeBtn = modal.querySelector('.close');
   closeBtn.addEventListener('click', () => {
     closeModal(modal);
