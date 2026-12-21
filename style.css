@@ -389,7 +389,7 @@ h2 + .tl-desc {
   margin-bottom: 1.75rem;
 }
 
-/* Cards: five to a row on wide screens and three on tablets, never wider than 240px, with a short
+/* Cards: five to a row on wide screens, four on laptops and three on tablets, never wider than 240px, with a short
    row centered. On phones each card becomes a compact row with a thumbnail (see max-width: 599px). */
 .project-row {
   --cols: 3;
@@ -485,6 +485,12 @@ h2 + .tl-desc {
 
   .project-card:hover .pc-cta i {
     transform: translateX(4px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .project-row {
+    --cols: 4;
   }
 }
 

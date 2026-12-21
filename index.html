@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zaid Hoda</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="icon" href="/files/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/files/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/files/favicon/favicon-16x16.png">
@@ -235,6 +235,24 @@
       </button>
 
       <button type="button" class="project-card" data-modal="modal2">
+        <span class="pc-image"><img src="files/project_previews/hand.jpg" alt=""></span>
+        <span class="pc-body">
+          <span class="pc-kicker">Research project</span>
+          <span class="pc-title">Prosthetic Recalibration</span>
+          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
+
+      <button type="button" class="project-card" data-modal="modal3">
+        <span class="pc-image"><img src="files/project_previews/robot.jpg" alt=""></span>
+        <span class="pc-body">
+          <span class="pc-kicker">Research project</span>
+          <span class="pc-title">Humanoid Robot</span>
+          <span class="pc-cta">View project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
+
+      <button type="button" class="project-card" data-modal="modal4">
         <span class="pc-image"><img src="files/project_previews/brain.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Hackathon · 1st place</span>
@@ -243,7 +261,7 @@
         </span>
       </button>
 
-      <button type="button" class="project-card" data-modal="modal3">
+      <button type="button" class="project-card" data-modal="modal5">
         <span class="pc-image"><img src="files/project_previews/website.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Personal project</span>
@@ -252,7 +270,7 @@
         </span>
       </button>
 
-      <button type="button" class="project-card" data-modal="modal4">
+      <button type="button" class="project-card" data-modal="modal6">
         <span class="pc-image"><img src="files/project_previews/trash.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Course project</span>
@@ -261,7 +279,7 @@
         </span>
       </button>
 
-      <button type="button" class="project-card" data-modal="modal5">
+      <button type="button" class="project-card" data-modal="modal7">
         <span class="pc-image"><img src="files/project_previews/console.jpg" alt=""></span>
         <span class="pc-body">
           <span class="pc-kicker">Course project</span>
@@ -323,6 +341,52 @@
   <div class="modal-content">
     <div class="modal-head">
       <div>
+        <p class="modal-kicker">Research project</p>
+        <h2>Fatigue-Aware Prosthetic Recalibration</h2>
+      </div>
+      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal-body">
+      <p>As part of my research with the HERO Lab under Dr. Junho Park, I'm exploring how prosthetic hands can stay
+      accurate over a full day of use. Prosthetics like these use machine learning to read the muscle signals in the
+      forearm and work out which gesture the user is trying to make. The catch is that those signals change as the
+      muscle tires, so a model that works well at the start of the day can slowly get worse without anyone noticing.</p>
+      <p>This project looks at whether a simple measure of muscle fatigue could act as an early warning, telling the
+      prosthetic when it needs a quick recalibration so it can correct itself before the user feels a difference.
+      So far, the work has focused on how that measure changes during repeated and sustained movements, to see
+      whether it is a reliable enough signal to build on.</p>
+      <a class="modal-link" href="https://github.com/zzaid17/mdf-prosthetic-recalibration" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
+        <p class="modal-kicker">Research project</p>
+        <h2>Humanoid Robot Navigation</h2>
+      </div>
+      <button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal-body">
+      <p>During my summer 2024 research internship with Dr. Henry Leung, I worked on a humanoid robot being developed
+      for the City of Calgary to greet and help visitors at City Hall. My part was giving the robot a sense of its
+      surroundings: connecting its laser scanner and a motion sensor so it could map the room around it and keep
+      track of where it was, laying the groundwork for it to move around on its own.</p>
+      <p>Since the project would carry on after my internship, I also documented the full setup, along with the
+      issues still left to solve, so the next students could pick up where I left off.</p>
+      <a class="modal-link" href="https://github.com/zzaid17/humanoid-robot-project" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal4" class="modal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
         <p class="modal-kicker">Hackathon · 1st place</p>
         <h2>Disease Prediction App - 1st @ BioHack 2025</h2>
       </div>
@@ -342,7 +406,7 @@
   </div>
 </div>
 
-<div id="modal3" class="modal">
+<div id="modal5" class="modal">
   <div class="modal-content">
     <div class="modal-head">
       <div>
@@ -363,7 +427,7 @@
   </div>
 </div>
 
-<div id="modal4" class="modal">
+<div id="modal6" class="modal">
   <div class="modal-content">
     <div class="modal-head">
       <div>
@@ -383,7 +447,7 @@
   </div>
 </div>
 
-<div id="modal5" class="modal">
+<div id="modal7" class="modal">
   <div class="modal-content">
     <div class="modal-head">
       <div>
