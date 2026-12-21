@@ -19,15 +19,16 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
 
 ## Layout
 - `index.html`: all sections (`#home`, `#about`, `#experience`, `#projects`, `#contact`) plus project popups.
-- Bump the `?v=N` query on `style.css`, `popup.js` and `pages.js` in `index.html` after editing
-  them, so browsers reload them.
-- `pages.js`: desktop (900px and up) sidebar layout where each section is its own page.
-  Below 900px the site is one scrolling page with the top nav (`nav.js`).
+- Scripts live in `js/`.
+- Bump the `?v=N` query on `style.css` and the scripts in `index.html` after editing them, so
+  browsers reload them.
+- `js/pages.js`: desktop (900px and up) sidebar layout where each section is its own page.
+  Below 900px the site is one scrolling page with the top nav (`js/nav.js`).
   - Each page but the last gets a "Next: ..." button at the bottom. Long pages also show a
     floating "Next" button in the panel's top left until the bottom one scrolls into view.
   - `style.css` centres the last page with `.page:last-child`, so don't append elements after the
     pages inside `#pages` (prepend them instead).
-- `popup.js`: project drawers. `contactForm.js`: contact form.
+- `js/popup.js`: project drawers. `js/contactForm.js`: contact form.
 - Experience uses a timeline (`.timeline`, `.tl-item`, `.tl-role`), with an optional
   photo column (`.tl-photos`) shown at 1200px and up.
 - Images live in `images/`, one folder per section: `home/`, `about/`, and `experience/` and
@@ -46,7 +47,7 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   "Hackathon · 1st place"), a title and a "View project" cue.
 - Each opens a drawer (`<div id="modalN" class="modal">`) that slides in from the right: label,
   title, optional `.modal-image`, paragraphs, and a "View on GitHub" `.modal-link` when there's a
-  repo. `popup.js` adds Previous / Next, Escape and arrow keys, and makes the page behind inert.
+  repo. `js/popup.js` adds Previous / Next, Escape and arrow keys, and makes the page behind inert.
 - Number the drawers `modal1`, `modal2`, ... in card order, and renumber when adding or reordering.
 - Cards per row: 5 at 1300px and up, 4 at 1100px, 3 below, a compact list under 600px. Check the
   wrapping when the number of projects changes.
