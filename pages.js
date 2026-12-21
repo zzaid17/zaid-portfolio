@@ -127,7 +127,8 @@ let touchFromBottom = false;
 let touchFromTop = false;
 
 function onTouchStart(e) {
-  if (!enabled) return;
+  touchY = null;
+  if (!enabled || document.body.classList.contains('modal-open')) return;
   const page = pages[current];
   touchY = e.touches[0].clientY;
   touchFromBottom = atBottom(page);
