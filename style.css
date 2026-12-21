@@ -749,7 +749,7 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   margin-top: 40px;
 }
 
-/* The form's column, beside the multimeter on wide screens */
+/* The intro line and the form share one column, so the text lines up with the form */
 #contact .contact-form {
   width: min(520px, 90%); /* Same width as the success/error messages */
   margin: 0 auto;
@@ -784,6 +784,23 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 #contact .sub-title {
   text-align: center;
   margin-bottom: 17px; /* + the inputs' 15px top margin = 2rem, matching the other sections */
+}
+
+#contact .contact-intro {
+  font-size: clamp(16px, 0.9rem + 0.3vw, 19px);
+  margin: 16px 0 8px; /* Top: gap below the title. Bottom: gap above the form (adds to the first box's 15px margin) */
+  text-wrap: pretty; /* Avoid a single word on the last line */
+}
+
+/* "(Or play with the multimeter.)" only shows where the multimeter does */
+.mm-mention {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .mm-mention {
+    display: block; /* Its own line, under the first sentence */
+  }
 }
 
 #contact form .btn2 {

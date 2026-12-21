@@ -55,6 +55,7 @@ async function start() {
 
 function removeMeter() {
   container.remove();
+  document.querySelector('.mm-mention')?.remove();
 }
 
 function build(THREE) {
