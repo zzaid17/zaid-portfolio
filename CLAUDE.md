@@ -35,10 +35,10 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   leaves alone.
 - Experience uses a timeline (`.timeline`, `.tl-item`, `.tl-role`), with an optional
   photo column (`.tl-photos`) shown at 1200px and up.
-- Images live in `images/`, one folder per section: `home/`, `about/`, and `experience/` and
+- Images live in `files/images/`, one folder per section: `home/`, `about/`, and `experience/` and
   `projects/` each split into `previews/` (logos, card previews) and `pictures/` (photos).
   Compress large photos (about 1200px wide) before adding them.
-- `files/` keeps the resume and favicons; their paths may be linked from outside the site, so
+- `files/` also keeps the resume and favicons; their paths may be linked from outside the site, so
   don't move them.
 - Line endings: the repo stores LF, but local copies can be CRLF or LF (Git converts them). When
   editing with a script, match the file's current endings.
@@ -55,7 +55,7 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
 - Number the drawers `modal1`, `modal2`, ... in card order, and renumber when adding or reordering.
 - Cards per row: 5 at 1300px and up, 4 at 1100px, 3 below, a compact list under 600px. Check the
   wrapping when the number of projects changes.
-- Card previews (`images/projects/previews/`) are 1200x800 JPEGs: a white icon on navy waves. New
+- Card previews (`files/images/projects/previews/`) are 1200x800 JPEGs: a white icon on navy waves. New
   ones were made by inlining a Font Awesome SVG icon into an SVG of the waves and screenshotting
   it with headless Chrome (the site's Font Awesome kit lacks some icons, like the robot).
 - Branch `project-sections` splits the cards into "Research projects" and "Other projects"
