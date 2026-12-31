@@ -40,6 +40,9 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   Compress large photos (about 1200px wide) before adding them.
 - `files/` also keeps the resume and favicons; their paths may be linked from outside the site, so
   don't move them.
+- Formatting: Prettier, configured in `.prettierrc.json` (120 columns, 2 spaces, single quotes). VS Code formats on
+  save through the Prettier extension (`.vscode/settings.json`); there's no Node here to run it from the command line,
+  so match that style by hand when editing with scripts.
 - Line endings: the repo stores LF, but local copies can be CRLF or LF (Git converts them). When
   editing with a script, match the file's current endings.
 
