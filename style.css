@@ -1379,6 +1379,50 @@ body.modal-open {
   }
 }
 
+/* Middle-click scrolling (js/pages.js): a marker where the middle button was pressed, and a cursor
+   pointing the way the page is scrolling */
+.autoscroll-marker {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px; /* Centred on the point that was clicked */
+  border-radius: 50%;
+  background: rgba(17, 19, 23, 0.85);
+  border: 1.5px solid #6fa8dc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.autoscroll-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  fill: #ffffff;
+}
+
+body.autoscrolling .autoscroll-marker {
+  display: block;
+}
+
+body.autoscrolling,
+body.autoscrolling * {
+  cursor: ns-resize !important;
+  user-select: none;
+}
+
+body.autoscroll-down,
+body.autoscroll-down * {
+  cursor: s-resize !important;
+}
+
+body.autoscroll-up,
+body.autoscroll-up * {
+  cursor: n-resize !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .paged .page,
   .next-page i {

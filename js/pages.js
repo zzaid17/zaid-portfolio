@@ -1,6 +1,6 @@
 // Desktop page layout: shows one page at a time in the panel beside the sidebar.
 // Pages change from the sidebar, the "Next" button at the bottom of each page, or by scrolling
-// past the end (or start) of a page. Phones and tablets keep the normal scrolling page.
+// past the end (or start) of a page (with the wheel, a swipe, the keyboard or middle-click scrolling). Phones and tablets keep the normal scrolling page.
 
 const desktop = window.matchMedia('(min-width: 900px)');
 const pages = [...document.querySelectorAll('.page')];
@@ -196,6 +196,108 @@ function onClick(e) {
   show(i, { history: 'push' });
 }
 
+// Middle-click scrolling: press the middle button and move the mouse up or down to scroll, faster the
+// further it goes from where it started. Like the browser's own version, a quick click keeps it on until
+// the next click, while holding the button scrolls until it's released. Unlike the browser's version,
+// it moves on to the next (or previous) page at the end of one, and it also works on Macs.
+const AUTO_DEAD_ZONE = 12; // Pixels around the starting point where nothing scrolls
+const AUTO_CLICK_MS = 300; // A press shorter than this (without moving) turns on click-to-stop mode
+
+const marker = document.createElement('div');
+marker.className = 'autoscroll-marker';
+marker.setAttribute('aria-hidden', 'true');
+marker.innerHTML =
+  '<svg viewBox="0 0 24 24"><path d="M12 3l5 6H7zM12 21l-5-6h10z"/><circle cx="12" cy="12" r="1.8"/></svg>';
+document.body.append(marker);
+
+let auto = null; // While scrolling: { x, y, mouseY, since, sticky, last, raf }
+let swallowClick = false;
+
+function startAuto(e) {
+  auto = { x: e.clientX, y: e.clientY, mouseY: e.clientY, since: performance.now(), sticky: false, last: 0 };
+  marker.style.left = e.clientX + 'px';
+  marker.style.top = e.clientY + 'px';
+  document.body.classList.add('autoscrolling');
+  resetPush();
+  auto.raf = requestAnimationFrame(stepAuto);
+}
+
+function stopAuto() {
+  if (!auto) return;
+  cancelAnimationFrame(auto.raf);
+  auto = null;
+  document.body.classList.remove('autoscrolling', 'autoscroll-up', 'autoscroll-down');
+  resetPush();
+}
+
+function stepAuto(now) {
+  if (!auto) return;
+  const dt = auto.last ? Math.min(0.05, (now - auto.last) / 1000) : 0;
+  auto.last = now;
+  auto.raf = requestAnimationFrame(stepAuto);
+
+  const d = auto.mouseY - auto.y;
+  const dist = Math.max(0, Math.abs(d) - AUTO_DEAD_ZONE);
+  const speed = Math.sign(d) * Math.min(5000, Math.pow(dist, 1.4) * 1.5); // Pixels per second
+  document.body.classList.toggle('autoscroll-down', speed > 0);
+  document.body.classList.toggle('autoscroll-up', speed < 0);
+  if (!speed || !dt || now < lockedUntil) return;
+
+  const page = pages[current];
+  const move = speed * dt;
+  const pushingDown = move > 0 && atBottom(page) && current < pages.length - 1;
+  const pushingUp = move < 0 && atTop(page) && current > 0;
+  if (!pushingDown && !pushingUp) {
+    if (push) resetPush();
+    page.scrollTop += move;
+    return;
+  }
+  // At the end of a page, keep going and the bar under "Next" fills, then the page changes
+  push += move;
+  if (pushingDown) setBar(push / PUSH_NEEDED);
+  if (Math.abs(push) >= PUSH_NEEDED) advance(Math.sign(push));
+}
+
+function onMouseDown(e) {
+  if (auto) {
+    // Any click ends click-to-stop mode, and doesn't also press whatever is under the mouse
+    e.preventDefault();
+    stopAuto();
+    swallowClick = e.button === 0;
+    return;
+  }
+  if (!enabled || e.button !== 1 || document.body.classList.contains('modal-open')) return;
+  // Middle-clicking a link still opens it in a new tab; the multimeter and form fields are left alone
+  if (e.target.closest('a[href], input, textarea, select, [contenteditable], [data-own-input]')) return;
+  e.preventDefault(); // Instead of the browser's own middle-click scrolling
+  startAuto(e);
+}
+
+function onMouseUp(e) {
+  if (!auto || e.button !== 1 || auto.sticky) return;
+  const quick = performance.now() - auto.since < AUTO_CLICK_MS;
+  const still = Math.abs(auto.mouseY - auto.y) <= AUTO_DEAD_ZONE;
+  if (quick && still) auto.sticky = true; // A click: keep scrolling until the next click
+  else stopAuto(); // Held down: stop on release
+}
+
+document.addEventListener('mousedown', onMouseDown);
+document.addEventListener('mouseup', onMouseUp);
+document.addEventListener('mousemove', (e) => auto && (auto.mouseY = e.clientY), { passive: true });
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  true,
+);
+document.addEventListener('keydown', (e) => auto && e.key === 'Escape' && stopAuto());
+document.addEventListener('wheel', () => auto && stopAuto(), { passive: true });
+window.addEventListener('blur', stopAuto);
+
 function enable() {
   enabled = true;
   document.body.classList.add('paged', 'no-anim');
@@ -209,6 +311,7 @@ function enable() {
 
 function disable() {
   const page = pages[current];
+  stopAuto();
   enabled = false;
   updateSkip();
   resetPush();
