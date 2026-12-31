@@ -6,142 +6,149 @@ html {
 
 /* Header */
 
-*{
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
 }
 
 body {
-    background: #080808;
-    color: #fff;
+  background: #080808;
+  color: #fff;
 }
 
 /* Blue tint over the black background: deep navy in the bottom left rising to a soft light blue in the
    top right. It's a fixed layer behind everything, so it stays put while scrolling (also on phones,
    which ignore background-attachment: fixed). Home covers it with its own Calgary background. */
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(111, 168, 220, 0.05), transparent 70%),
-      linear-gradient(to top right, rgba(10, 32, 66, 0.2) 0%, rgba(22, 58, 104, 0.05) 50%, rgba(111, 168, 220, 0.15) 100%);
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 100% 0%, rgba(111, 168, 220, 0.05), transparent 70%),
+    linear-gradient(to top right, rgba(10, 32, 66, 0.2) 0%, rgba(22, 58, 104, 0.05) 50%, rgba(111, 168, 220, 0.15) 100%);
 }
 
 #home {
-    position: relative;
-    width: 100%;
-    min-height: 100vh; /* At least one screen tall, but grows if the content needs more room (zoomed in, short screens) */
-    min-height: 100svh; /* Visible screen height on phones (excludes the browser's address bar); vh above is the fallback */
-    display: flex;
-    flex-direction: column;
-    background-color: #000;
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* At least one screen tall, but grows if the content needs more room (zoomed in, short screens) */
+  min-height: 100svh; /* Visible screen height on phones (excludes the browser's address bar); vh above is the fallback */
+  display: flex;
+  flex-direction: column;
+  background-color: #000;
 }
 
 #home::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('files/images/home/background.jpg');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.2;
-    z-index: 0;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('files/images/home/background.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  z-index: 0;
 }
 
 #home .header-text {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(20px, 1rem + 1vw, 30px); /* Scales with the window, 30px on desktop */
-    color: #ffffff;
-    opacity: 1;
+  position: relative;
+  z-index: 1;
+  font-size: clamp(20px, 1rem + 1vw, 30px); /* Scales with the window, 30px on desktop */
+  color: #ffffff;
+  opacity: 1;
 }
 
 .container {
-    /* 10% side padding, growing on wide (or zoomed-out) screens so content never exceeds 1200px.
+  /* 10% side padding, growing on wide (or zoomed-out) screens so content never exceeds 1200px.
        Every section uses this, so they all line up. */
-    padding: 10px max(10%, calc((100% - 1200px) / 2));
+  padding: 10px max(10%, calc((100% - 1200px) / 2));
 }
 
 #home nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    position: fixed;  /* Follows the user as they scroll */
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 10px max(10%, calc((100% - 1200px) / 2)); /* Same as .container, so the links line up with the content */
-    z-index: 999;     /* Above page content, below modals (1000) */
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  position: fixed; /* Follows the user as they scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px max(10%, calc((100% - 1200px) / 2)); /* Same as .container, so the links line up with the content */
+  z-index: 999; /* Above page content, below modals (1000) */
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-#home nav.scrolled { /* Background fades in once the user scrolls past the top (see nav.js) */
-    background-color: rgba(8, 8, 8, 0.9);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+#home nav.scrolled {
+  /* Background fades in once the user scrolls past the top (see nav.js) */
+  background-color: rgba(8, 8, 8, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 #home .container {
-    /* Vertically center the header text in the space below the nav; the larger bottom padding keeps it
+  /* Vertically center the header text in the space below the nav; the larger bottom padding keeps it
        sitting a little above center */
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 60px; /* Room for the fixed nav (50px) plus 10px */
-    padding-bottom: 20vh;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 60px; /* Room for the fixed nav (50px) plus 10px */
+  padding-bottom: 20vh;
 }
 
-#about, #experience, #projects, #contact {
-    scroll-margin-top: 70px; /* Keep section titles from landing under the fixed nav */
+#about,
+#experience,
+#projects,
+#contact {
+  scroll-margin-top: 70px; /* Keep section titles from landing under the fixed nav */
 }
 
 #home nav ul li {
-    display: inline-block;
-    list-style: none;
-    margin: 10px 20px;
+  display: inline-block;
+  list-style: none;
+  margin: 10px 20px;
 }
 
 #home nav ul li a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 20px;
-    position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  position: relative;
 }
 
 #home nav ul li a::after {
-    content: '';
-    width: 0;
-    height: 5px;
-    background: #6fa8dc;
-    position: absolute;
-    left: 0;
-    bottom: -8px;
+  content: '';
+  width: 0;
+  height: 5px;
+  background: #6fa8dc;
+  position: absolute;
+  left: 0;
+  bottom: -8px;
 }
 
-@media (hover: hover) { /* Only on devices with a mouse, so effects don't stick after a tap */
+@media (hover: hover) {
+  /* Only on devices with a mouse, so effects don't stick after a tap */
   #home nav ul li a:hover::after {
-      width: 100%;
-      transition: 0.5s;
+    width: 100%;
+    transition: 0.5s;
   }
 }
 
 #home .header-text h1 {
-    font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
-    margin-top: 20px;
+  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
+  margin-top: 20px;
 }
 
 #home .header-text h1 span {
-    color: #6fa8dc;
+  color: #6fa8dc;
 }
 
 #home .icons {
@@ -158,7 +165,9 @@ body::before {
 #home .icons i {
   cursor: pointer;
   margin-right: 10px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
   font-size: 30px;
 }
 
@@ -178,7 +187,9 @@ body::before {
   border-radius: 8px;
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 @media (hover: hover) {
@@ -191,8 +202,8 @@ body::before {
 /* About */
 
 #about {
-    padding: 80px 0 35px;
-    color: #ffffff;
+  padding: 80px 0 35px;
+  color: #ffffff;
 }
 
 #about .container {
@@ -208,13 +219,14 @@ body::before {
   border-radius: 15px;
 }
 
-.sub-title { /* Section titles: About Me, Experience, Projects, Contact Me */
-    font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
-    font-weight: 600;
+.sub-title {
+  /* Section titles: About Me, Experience, Projects, Contact Me */
+  font-size: clamp(36px, 1.5rem + 2.8vw, 60px);
+  font-weight: 600;
 }
 
 #about .sub-title {
-    margin-bottom: 5px;
+  margin-bottom: 5px;
 }
 
 /* Experience */
@@ -237,7 +249,7 @@ body::before {
 }
 
 .timeline::before {
-  content: "";
+  content: '';
   position: absolute;
   top: calc(var(--logo) / 2);
   bottom: 0;
@@ -325,8 +337,9 @@ body::before {
 }
 
 .tl-role + .tl-role::before,
-.tl-desc + .tl-role-list .tl-role:first-child::before { /* When the description comes first, the first role is away from the logo, so it gets a dot too */
-  content: "";
+.tl-desc + .tl-role-list .tl-role:first-child::before {
+  /* When the description comes first, the first role is away from the logo, so it gets a dot too */
+  content: '';
   position: absolute;
   top: 0.45em;
   left: calc(-1 * var(--gap) - var(--logo) / 2 - 7px);
@@ -414,7 +427,10 @@ h2 + .tl-desc {
   border: 1px solid rgba(111, 168, 220, 0.2);
   border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .pc-image {
@@ -524,7 +540,8 @@ h2 + .tl-desc {
 
 /* Project drawers: slide in from the right over a dimmed page. popup.js adds "open". */
 
-body.modal-open { /* Set by popup.js while a popup is open, so the page behind it doesn't scroll */
+body.modal-open {
+  /* Set by popup.js while a popup is open, so the page behind it doesn't scroll */
   overflow: hidden;
 }
 
@@ -536,13 +553,17 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   justify-content: flex-end;
   background: rgba(0, 0, 0, 0);
   visibility: hidden;
-  transition: background-color 0.4s ease, visibility 0s 0.4s;
+  transition:
+    background-color 0.4s ease,
+    visibility 0s 0.4s;
 }
 
 .modal.open {
   background: rgba(0, 0, 0, 0.65);
   visibility: visible;
-  transition: background-color 0.4s ease, visibility 0s;
+  transition:
+    background-color 0.4s ease,
+    visibility 0s;
 }
 
 .modal-content {
@@ -645,7 +666,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   font-weight: 500;
   border: 1px solid #6fa8dc;
   border-radius: 8px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .modal-link i {
@@ -761,7 +784,8 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   align-items: center;
 }
 
-#contact form input, #contact form textarea {
+#contact form input,
+#contact form textarea {
   width: 100%;
   border: 0;
   outline: none;
@@ -824,7 +848,8 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   display: none;
 }
 
-.mm-live { /* Announces dial changes to screen readers */
+.mm-live {
+  /* Announces dial changes to screen readers */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -937,7 +962,6 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
 /* Mobile */
 
 @media (max-width: 768px) {
-
   .container {
     padding: 10px 5%;
   }
@@ -985,7 +1009,6 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     --logo: 52px;
     --gap: 0.9rem;
   }
-
 }
 
 /* Very narrow phones (e.g. 320px): the nav wraps to two rows */
@@ -995,7 +1018,10 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     padding-top: 100px;
   }
 
-  #about, #experience, #projects, #contact {
+  #about,
+  #experience,
+  #projects,
+  #contact {
     scroll-margin-top: 100px;
   }
 }
@@ -1004,19 +1030,30 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
    experience timeline's line that fades out at both ends */
 
 @media (max-width: 899px) {
-  #experience, #projects, #contact {
+  #experience,
+  #projects,
+  #contact {
     position: relative;
   }
 
-  #experience::before, #projects::before, #contact::before {
-    content: "";
+  #experience::before,
+  #projects::before,
+  #contact::before {
+    content: '';
     position: absolute;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
     width: min(60%, 320px);
     height: 2px;
-    background: linear-gradient(to right, transparent 0%, rgba(111, 168, 220, 0.5) 15%, #6fa8dc 50%, rgba(111, 168, 220, 0.5) 85%, transparent 100%);
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(111, 168, 220, 0.5) 15%,
+      #6fa8dc 50%,
+      rgba(111, 168, 220, 0.5) 85%,
+      transparent 100%
+    );
   }
 }
 
@@ -1086,7 +1123,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     color: #9a9a9a;
     text-decoration: none;
     font-size: 18px;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .sb-nav a.active {
@@ -1113,7 +1152,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     text-decoration: none;
     font-size: clamp(22px, 1.8vw, 26px);
     display: inline-flex;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
   }
 
   .sb-links .sb-resume {
@@ -1123,7 +1164,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     font-size: clamp(14px, 1.2vw, 16px);
     font-weight: 600;
     border-radius: 8px;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
   }
 
   @media (hover: hover) {
@@ -1178,7 +1221,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     padding: 40px 0 0;
     transform: translateY(100%);
     visibility: hidden;
-    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.65s;
+    transition:
+      transform 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s 0.65s;
   }
 
   .paged #home {
@@ -1192,7 +1237,9 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   .paged .page.active {
     transform: none;
     visibility: visible;
-    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+    transition:
+      transform 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s;
   }
 
   .paged.no-anim .page {
@@ -1260,8 +1307,13 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   }
 
   @keyframes np-bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(4px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
   }
 
   /* "Next: ..." shortcut in the top left of the panel on long pages, shown until the page's own
@@ -1286,16 +1338,24 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s,
-      color 0.2s ease, border-color 0.2s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s 0.25s,
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .paged .skip-next.visible {
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s,
-      color 0.2s ease, border-color 0.2s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s,
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .skip-next i {

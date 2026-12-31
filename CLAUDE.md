@@ -4,6 +4,7 @@ Personal portfolio site for Zaid Hoda. Plain HTML/CSS/JS, no build step.
 Deployed to zaidhoda.com by GitHub Pages from `main`.
 
 ## Commits
+
 - Prefix messages with `feat`, `fix`, `refactor` or `chore`, with an optional scope:
   `fix(projects): ...`, `chore(experience): ...`.
 - Visible tweaks (styling, wording, reordering) are `chore` or `fix`, not `refactor`.
@@ -12,12 +13,14 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
 - Ask before pushing unless told to push.
 
 ## Writing
+
 - Experience and project descriptions stay high-level and personal, not technical.
   Avoid tool names, part numbers and metrics unless asked.
 - Zaid writes and edits descriptions; when new text is needed, draft it and point it out for review.
 - Experience roles are listed oldest first within each organization.
 
 ## Layout
+
 - `index.html`: all sections (`#home`, `#about`, `#experience`, `#projects`, `#contact`) plus project popups.
 - Scripts live in `js/`.
 - Bump the `?v=N` query on `style.css` and the scripts in `index.html` after editing them, so
@@ -47,6 +50,7 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   editing with a script, match the file's current endings.
 
 ## Projects
+
 - One flat list, in Zaid's chosen order (currently CellForge, Prosthetic Recalibration,
   Humanoid Robot, BioHack, Portfolio Website, TrashAuto, Retro Video Game Console).
 - Each card is a `<button class="project-card" data-modal="modalN">` with a label (`.pc-kicker`:
@@ -65,6 +69,7 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   headings; kept for later, not merged.
 
 ## Checking changes
+
 - Serve locally with `python -m http.server`; opening `index.html` directly blocks the scripts.
 - Check desktop (1440px, 1280px) and phone (about 390px) widths.
 - Chrome is at `C:/Program Files/Google/Chrome/Application/chrome.exe` (no Node, Playwright or `gh`).

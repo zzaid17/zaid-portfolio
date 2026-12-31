@@ -7,7 +7,7 @@ const modals = cards.map((card) => document.getElementById(card.dataset.modal));
 const behind = document.querySelectorAll('#pages, #sidebar'); // Made inert while a drawer is open
 
 let current = null; // Index of the open drawer
-let opener = null;  // The card that opened it, so focus can go back there on close
+let opener = null; // The card that opened it, so focus can go back there on close
 
 const titleOf = (i) => cards[i].querySelector('.pc-title').textContent;
 
@@ -49,10 +49,12 @@ function go(i) {
   current = i;
   opener = cards[i];
   to.querySelector('.close').focus({ preventScroll: true });
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    from.classList.remove('instant');
-    to.classList.remove('instant');
-  }));
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      from.classList.remove('instant');
+      to.classList.remove('instant');
+    }),
+  );
 }
 
 function navButton(i, direction) {

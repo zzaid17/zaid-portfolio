@@ -83,12 +83,14 @@ function build(THREE) {
   meter.position.y = 0.5;
   pivot.add(meter);
 
-  const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, ...extra });
+  const mat = (color, extra = {}) =>
+    new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, ...extra });
 
   // ---- Body: a rubber holster with a dark front panel ----
   const roundedRect = (w, h, r) => {
     const s = new THREE.Shape();
-    const x = -w / 2, y = -h / 2;
+    const x = -w / 2,
+      y = -h / 2;
     s.moveTo(x + r, y);
     s.lineTo(x + w - r, y);
     s.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -102,18 +104,26 @@ function build(THREE) {
   };
 
   const bodyGeo = new THREE.ExtrudeGeometry(roundedRect(2.3, 3.8, 0.4), {
-    depth: 0.45, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.09, bevelSegments: 5, curveSegments: 16,
+    depth: 0.45,
+    bevelEnabled: true,
+    bevelThickness: 0.09,
+    bevelSize: 0.09,
+    bevelSegments: 5,
+    curveSegments: 16,
   });
   bodyGeo.center();
   meter.add(new THREE.Mesh(bodyGeo, mat(0x1d4170, { roughness: 0.85 })));
   const FRONT = 0.315; // z of the holster's front surface
 
   // Front panel, textured with the labels around the dial, the jack labels and the model name
-  const PANEL_W = 1.9, PANEL_H = 3.35;
+  const PANEL_W = 1.9,
+    PANEL_H = 3.35;
   const panelCanvas = document.createElement('canvas');
   panelCanvas.width = 512;
-  panelCanvas.height = Math.round(512 * PANEL_H / PANEL_W);
-  const DIAL_Y = -0.35, LCD_Y = 0.85, JACK_Y = -1.3;
+  panelCanvas.height = Math.round((512 * PANEL_H) / PANEL_W);
+  const DIAL_Y = -0.35,
+    LCD_Y = 0.85,
+    JACK_Y = -1.3;
   drawPanel(panelCanvas, { PANEL_W, PANEL_H, DIAL_Y, LCD_Y, JACK_Y });
   const panelTex = new THREE.CanvasTexture(panelCanvas);
   panelTex.colorSpace = THREE.SRGBColorSpace;
@@ -147,14 +157,21 @@ function build(THREE) {
   const bar = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.8, 0.12), mat(0x243246, { roughness: 0.45 }));
   bar.position.z = 0.17;
   dial.add(bar);
-  const pointer = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.02), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const pointer = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, 0.24, 0.02),
+    new THREE.MeshBasicMaterial({ color: 0xffffff }),
+  );
   pointer.position.set(0, 0.25, 0.235);
   dial.add(pointer);
   meter.add(dial);
 
   // Input jacks: A, COM, VΩ
   const jacks = {};
-  [['A', -0.55, 0x6fa8dc], ['COM', 0, 0x2a2a2a], ['V', 0.55, 0xd64545]].forEach(([id, x, ring]) => {
+  [
+    ['A', -0.55, 0x6fa8dc],
+    ['COM', 0, 0x2a2a2a],
+    ['V', 0.55, 0xd64545],
+  ].forEach(([id, x, ring]) => {
     const jack = new THREE.Group();
     jack.position.set(x, JACK_Y, FRONT);
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.08, 32), mat(ring, { roughness: 0.4 }));
@@ -184,7 +201,9 @@ function build(THREE) {
   meter.add(back);
 
   // ---- Probes: black (COM) on the left, red (VΩ) on the right, tips facing each other ----
-  const PROBE_Y = -2.45, PROBE_Z = 0.45, GAP = 0.3;
+  const PROBE_Y = -2.45,
+    PROBE_Z = 0.45,
+    GAP = 0.3;
   const metal = mat(0xc9d2dc, { metalness: 0.9, roughness: 0.3 });
   const makeProbe = (color) => {
     const g = new THREE.Group(); // Tip at the origin, pointing along +x
@@ -210,19 +229,21 @@ function build(THREE) {
   meter.add(blackProbe, redProbe);
 
   const cableMat = { black: mat(0x2c3138, { roughness: 0.7 }), red: mat(0xb83b3b, { roughness: 0.7 }) };
-  let blackCable = null, redCable = null;
+  let blackCable = null,
+    redCable = null;
 
-  const cableCurve = (from, to, side) => new THREE.CatmullRomCurve3([
-    from,
-    new THREE.Vector3(from.x, from.y - 0.25, from.z + 0.35),
-    new THREE.Vector3(to.x * 0.55 + side * 0.15, PROBE_Y - 0.55, PROBE_Z + 0.25),
-    new THREE.Vector3(to.x - side * 0.25, to.y - 0.12, to.z),
-    to,
-  ]);
+  const cableCurve = (from, to, side) =>
+    new THREE.CatmullRomCurve3([
+      from,
+      new THREE.Vector3(from.x, from.y - 0.25, from.z + 0.35),
+      new THREE.Vector3(to.x * 0.55 + side * 0.15, PROBE_Y - 0.55, PROBE_Z + 0.25),
+      new THREE.Vector3(to.x - side * 0.25, to.y - 0.12, to.z),
+      to,
+    ]);
 
   function placeProbes(t) {
     // t = 0: tips apart, t = 1: tips touching
-    const half = GAP / 2 * (1 - t) + 0.004;
+    const half = (GAP / 2) * (1 - t) + 0.004;
     blackProbe.position.set(-half, PROBE_Y, PROBE_Z);
     redProbe.position.set(half, PROBE_Y, PROBE_Z);
     // Tilt the handles down a little as the tips meet, so it looks like they're pressed together
@@ -233,21 +254,32 @@ function build(THREE) {
 
     const blackEnd = blackProbe.userData.backEnd.clone().applyMatrix4(blackProbe.matrix);
     const redEnd = redProbe.userData.backEnd.clone().applyMatrix4(redProbe.matrix);
-    if (blackCable) { meter.remove(blackCable); blackCable.geometry.dispose(); }
-    if (redCable) { meter.remove(redCable); redCable.geometry.dispose(); }
-    blackCable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve(jacks.COM, blackEnd, -1), 48, 0.035, 8), cableMat.black);
+    if (blackCable) {
+      meter.remove(blackCable);
+      blackCable.geometry.dispose();
+    }
+    if (redCable) {
+      meter.remove(redCable);
+      redCable.geometry.dispose();
+    }
+    blackCable = new THREE.Mesh(
+      new THREE.TubeGeometry(cableCurve(jacks.COM, blackEnd, -1), 48, 0.035, 8),
+      cableMat.black,
+    );
     redCable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve(jacks.V, redEnd, 1), 48, 0.035, 8), cableMat.red);
     meter.add(blackCable, redCable);
   }
 
   // ---- State ----
   let mode = START_MODE;
-  let dialAngle = -MODES[mode].angle * Math.PI / 180;
-  let touch = 0;          // Probe tips: 0 apart, 1 touching (animated)
-  let touching = false;   // Whether the user is holding them together
+  let dialAngle = (-MODES[mode].angle * Math.PI) / 180;
+  let touch = 0; // Probe tips: 0 apart, 1 touching (animated)
+  let touching = false; // Whether the user is holding them together
   let lastProbeT = -1;
-  let yaw = -0.35, pitch = 0.12;
-  let vYaw = 0, vPitch = 0;
+  let yaw = -0.35,
+    pitch = 0.12;
+  let vYaw = 0,
+    vPitch = 0;
   let interacted = false;
   let reading = { text: '', unit: '', flags: [] };
   let lastSample = 0;
@@ -257,14 +289,17 @@ function build(THREE) {
     const m = MODES[mode].name;
     const rnd = (a, b) => a + Math.random() * (b - a);
     if (m === 'Off') reading = null;
-    else if (m === 'DC voltage') reading = { text: Math.random() < 0.15 ? '0.01' : '0.00', unit: 'V', flags: ['DC', 'AUTO'] };
+    else if (m === 'DC voltage')
+      reading = { text: Math.random() < 0.15 ? '0.01' : '0.00', unit: 'V', flags: ['DC', 'AUTO'] };
     else if (m === 'AC voltage') reading = { text: rnd(0.3, 1.4).toFixed(1), unit: 'mV', flags: ['AC', 'AUTO'] };
-    else if (m === 'Resistance') reading = touching
-      ? { text: rnd(0.1, 0.3).toFixed(1), unit: 'Ω', flags: ['AUTO'] }
-      : { text: 'O.L', unit: 'MΩ', flags: ['AUTO'] };
-    else if (m === 'Continuity') reading = touching
-      ? { text: rnd(0.0, 0.2).toFixed(1), unit: 'Ω', flags: ['BEEP'] }
-      : { text: 'O.L', unit: 'Ω', flags: ['BEEP'] };
+    else if (m === 'Resistance')
+      reading = touching
+        ? { text: rnd(0.1, 0.3).toFixed(1), unit: 'Ω', flags: ['AUTO'] }
+        : { text: 'O.L', unit: 'MΩ', flags: ['AUTO'] };
+    else if (m === 'Continuity')
+      reading = touching
+        ? { text: rnd(0.0, 0.2).toFixed(1), unit: 'Ω', flags: ['BEEP'] }
+        : { text: 'O.L', unit: 'Ω', flags: ['BEEP'] };
     else if (m === 'DC current') reading = { text: '0.000', unit: 'A', flags: ['DC'] };
     drawLCD(lcdCanvas, reading, touching && m === 'Continuity');
     lcdTex.needsUpdate = true;
@@ -272,7 +307,8 @@ function build(THREE) {
   }
 
   // ---- Continuity beep ----
-  let audio = null, osc = null;
+  let audio = null,
+    osc = null;
   function setBeep(on) {
     if (on && !osc) {
       audio ??= new (window.AudioContext || window.webkitAudioContext)();
@@ -332,7 +368,11 @@ function build(THREE) {
   canvas.addEventListener('pointerdown', (e) => {
     interacted = true;
     const target = hit(e);
-    try { canvas.setPointerCapture(e.pointerId); } catch { /* Pointer already gone */ }
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      /* Pointer already gone */
+    }
     drag = { lastX: e.clientX, lastY: e.clientY, lastMove: performance.now(), moved: 0, target };
     if (target === 'probe') setTouching(true);
     vYaw = vPitch = 0;
@@ -345,7 +385,8 @@ function build(THREE) {
       return;
     }
     if (drag.target === 'probe') return;
-    const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY;
+    const dx = e.clientX - drag.lastX,
+      dy = e.clientY - drag.lastY;
     drag.moved += Math.abs(dx) + Math.abs(dy);
     drag.lastX = e.clientX;
     drag.lastY = e.clientY;
@@ -373,13 +414,18 @@ function build(THREE) {
 
   // ---- Keyboard ----
   container.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { yaw -= 0.3; vYaw = 0; }
-    else if (e.key === 'ArrowRight') { yaw += 0.3; vYaw = 0; }
-    else if (e.key === 'ArrowUp') pitch = Math.max(-0.9, pitch - 0.2);
+    if (e.key === 'ArrowLeft') {
+      yaw -= 0.3;
+      vYaw = 0;
+    } else if (e.key === 'ArrowRight') {
+      yaw += 0.3;
+      vYaw = 0;
+    } else if (e.key === 'ArrowUp') pitch = Math.max(-0.9, pitch - 0.2);
     else if (e.key === 'ArrowDown') pitch = Math.min(0.9, pitch + 0.2);
     else if (e.key === 'Enter') setMode(mode + (e.shiftKey ? -1 : 1));
-    else if (e.key === ' ') { if (!e.repeat) setTouching(true); }
-    else return;
+    else if (e.key === ' ') {
+      if (!e.repeat) setTouching(true);
+    } else return;
     interacted = true;
     e.preventDefault();
   });
@@ -390,7 +436,8 @@ function build(THREE) {
 
   // ---- Size ----
   const resize = () => {
-    const w = container.clientWidth, h = canvas.clientHeight;
+    const w = container.clientWidth,
+      h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -423,7 +470,7 @@ function build(THREE) {
     pivot.rotation.set(pitch, yaw, 0);
 
     // Dial eases to the selected position
-    const target = -MODES[mode].angle * Math.PI / 180;
+    const target = (-MODES[mode].angle * Math.PI) / 180;
     dialAngle += (target - dialAngle) * Math.min(1, dt * 14);
     dial.rotation.z = dialAngle;
 
@@ -444,7 +491,10 @@ function build(THREE) {
 
   return {
     resume() {
-      if (!raf) { clock.getDelta(); frame(); }
+      if (!raf) {
+        clock.getDelta();
+        frame();
+      }
     },
     pause() {
       cancelAnimationFrame(raf);
@@ -458,7 +508,8 @@ function build(THREE) {
 
 function drawPanel(c, { PANEL_W, PANEL_H, DIAL_Y, LCD_Y, JACK_Y }) {
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
+  const W = c.width,
+    H = c.height;
   const px = (x, y) => [(x / PANEL_W + 0.5) * W, (0.5 - y / PANEL_H) * H];
   const unit = W / PANEL_W; // Pixels per scene unit
 
@@ -496,7 +547,7 @@ function drawPanel(c, { PANEL_W, PANEL_H, DIAL_Y, LCD_Y, JACK_Y }) {
   ctx.stroke();
   ctx.textAlign = 'center';
   MODES.forEach((m) => {
-    const a = (m.angle - 90) * Math.PI / 180;
+    const a = ((m.angle - 90) * Math.PI) / 180;
     ctx.strokeStyle = '#6fa8dc';
     ctx.lineWidth = 0.03 * unit;
     ctx.beginPath();
@@ -511,7 +562,11 @@ function drawPanel(c, { PANEL_W, PANEL_H, DIAL_Y, LCD_Y, JACK_Y }) {
 
   // Jack labels
   ctx.font = `600 ${0.1 * unit}px Poppins, sans-serif`;
-  [['A', -0.55, '#6fa8dc'], ['COM', 0, '#e8eef5'], ['VΩ', 0.55, '#ff7b7b']].forEach(([t, jx, col]) => {
+  [
+    ['A', -0.55, '#6fa8dc'],
+    ['COM', 0, '#e8eef5'],
+    ['VΩ', 0.55, '#ff7b7b'],
+  ].forEach(([t, jx, col]) => {
     const [tx, ty] = px(jx, JACK_Y - 0.26);
     ctx.fillStyle = col;
     ctx.fillText(t, tx, ty);
@@ -540,13 +595,26 @@ function drawBackLabel(c) {
 // Seven-segment display. Segments: a top, b top right, c bottom right, d bottom, e bottom left,
 // f top left, g middle.
 const SEGMENTS = {
-  0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc',
-  8: 'abcdefg', 9: 'abcdfg', '-': 'g', O: 'abcdef', L: 'def', ' ': '',
+  0: 'abcdef',
+  1: 'bc',
+  2: 'abged',
+  3: 'abgcd',
+  4: 'fgbc',
+  5: 'afgcd',
+  6: 'afgedc',
+  7: 'abc',
+  8: 'abcdefg',
+  9: 'abcdfg',
+  '-': 'g',
+  O: 'abcdef',
+  L: 'def',
+  ' ': '',
 };
 
 function drawLCD(c, reading, backlit) {
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
+  const W = c.width,
+    H = c.height;
   ctx.fillStyle = backlit ? '#16324f' : '#0b1626';
   ctx.fillRect(0, 0, W, H);
   if (!reading) return; // Off: blank screen
@@ -574,7 +642,11 @@ function drawLCD(c, reading, backlit) {
   }
   while (cells.length < 4) cells.unshift({ ch: ' ', dp: false });
 
-  const cw = 78, ch = 128, gap = 22, top = 62, left = 26;
+  const cw = 78,
+    ch = 128,
+    gap = 22,
+    top = 62,
+    left = 26;
   ctx.save();
   ctx.shadowColor = on;
   cells.forEach((cell, i) => {

@@ -7,11 +7,11 @@ const pages = [...document.querySelectorAll('.page')];
 const ids = pages.map((p) => p.id);
 const sidebarLinks = [...document.querySelectorAll('.sb-nav a')];
 
-const PUSH_NEEDED = 400;      // Pixels of scrolling past the edge of a page before it changes
-const PUSH_RESET_MS = 500;    // A pause this long cancels a half-finished push
+const PUSH_NEEDED = 400; // Pixels of scrolling past the edge of a page before it changes
+const PUSH_RESET_MS = 500; // A pause this long cancels a half-finished push
 const ARRIVE_IGNORE_MS = 300; // Ignore leftover trackpad momentum right after reaching an edge
-const LOCK_MS = 900;          // No new page change while a slide is still running
-const TOUCH_NEEDED = 120;     // Finger travel past the edge, for touch screens in desktop layout
+const LOCK_MS = 900; // No new page change while a slide is still running
+const TOUCH_NEEDED = 120; // Finger travel past the edge, for touch screens in desktop layout
 
 let enabled = false;
 let current = 0;
@@ -20,15 +20,15 @@ let push = 0;
 let pushTimer = null;
 let edgeSince = 0;
 
-const label = (page) =>
-  sidebarLinks.find((a) => a.getAttribute('href') === '#' + page.id)?.textContent ?? page.id;
+const label = (page) => sidebarLinks.find((a) => a.getAttribute('href') === '#' + page.id)?.textContent ?? page.id;
 
 // "Next: ..." button at the bottom of every page but the last
 pages.slice(0, -1).forEach((page, i) => {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'next-page';
-  btn.innerHTML = `<span>Next: ${label(pages[i + 1])}</span>` +
+  btn.innerHTML =
+    `<span>Next: ${label(pages[i + 1])}</span>` +
     '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>' +
     '<span class="np-bar"><span></span></span>';
   btn.addEventListener('click', () => show(i + 1, { history: 'push' }));
@@ -49,8 +49,7 @@ function updateSkip() {
   const page = pages[current];
   const bottomBtn = page?.querySelector('.next-page');
   // Visible once the bottom button's top edge is inside the panel
-  const bottomInView = bottomBtn &&
-    bottomBtn.getBoundingClientRect().top < page.getBoundingClientRect().bottom;
+  const bottomInView = bottomBtn && bottomBtn.getBoundingClientRect().top < page.getBoundingClientRect().bottom;
   const visible = enabled && bottomBtn && !bottomInView;
   skip.classList.toggle('visible', Boolean(visible));
   skip.tabIndex = visible ? 0 : -1;
