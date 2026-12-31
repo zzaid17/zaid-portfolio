@@ -32,9 +32,9 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
   - `style.css` centres the last page with `.page:last-child`, so don't append elements after the
     pages inside `#pages` (prepend them instead).
 - `js/popup.js`: project drawers. `js/contactForm.js`: contact form.
-- `js/multimeter.js`: 3D multimeter beside the contact form, built from shapes with Three.js
-  (loaded from jsDelivr only when Contact is on screen at 1200px and up; hidden below that for
-  now). Elements that handle their own keys and drags carry `data-own-input`, which `js/pages.js`
+- `js/multimeter.js`: 3D multimeter built from shapes with Three.js, beside the contact form at 1200px
+  and up and below it on smaller screens (loaded from jsDelivr only once it scrolls into view). Touch
+  drags on it spin it instead of scrolling the page. Elements that handle their own keys and drags carry `data-own-input`, which `js/pages.js`
   leaves alone.
 - Experience uses a timeline (`.timeline`, `.tl-item`, `.tl-role`), with an optional
   photo column (`.tl-photos`) shown at 1200px and up.
