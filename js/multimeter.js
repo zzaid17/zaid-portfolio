@@ -24,10 +24,10 @@ let visible = false;
 let api = null; // Set once the scene is built: { resume, pause }
 
 if (container) {
-  // Touch screens: "tap" instead of "click", and spinning only works sideways (up and down scrolls the page)
+  // Touch screens: "tap" instead of "click"
   const hint = container.querySelector('.mm-hint');
   if (hint && window.matchMedia('(hover: none) and (max-width: 1199px)').matches) {
-    hint.textContent = 'Swipe sideways to spin · Tap the dial · Hold a probe';
+    hint.textContent = 'Drag to spin · Tap the dial · Hold a probe';
   }
 
   const io = new IntersectionObserver(([entry]) => {

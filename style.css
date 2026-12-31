@@ -860,7 +860,7 @@ body.modal-open {
   display: block;
   width: min(300px, 80vw);
   aspect-ratio: 340 / 470;
-  touch-action: pan-y; /* Up and down swipes scroll the page; sideways drags spin the meter */
+  touch-action: none; /* Dragging spins the meter in any direction instead of scrolling the page */
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -912,7 +912,6 @@ body.modal-open {
   .multimeter canvas {
     width: 340px;
     cursor: grab;
-    touch-action: none; /* Dragging spins the meter in any direction instead of scrolling */
   }
 }
 
