@@ -111,6 +111,12 @@ body::before {
   scroll-margin-top: 70px; /* Keep section titles from landing under the fixed nav */
 }
 
+/* pages.js makes every section focusable so it can move focus to the page being shown. Don't draw the
+   browser's focus ring around a whole section (Chrome on phones shows it after tapping a nav link). */
+.page:focus {
+  outline: none;
+}
+
 #home nav ul li {
   display: inline-block;
   list-style: none;
@@ -1247,10 +1253,6 @@ body.modal-open {
 
   .paged.no-anim .page {
     transition: none;
-  }
-
-  .paged .page:focus {
-    outline: none;
   }
 
   /* Centre short pages in the panel; long ones start at the top and scroll */
