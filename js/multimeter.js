@@ -1,4 +1,4 @@
-// Interactive 3D multimeter beside the contact form (desktop only for now).
+// Interactive 3D multimeter beside the contact form (below it on smaller screens).
 // Drag to spin it, click the dial to change modes, and hold a probe to touch the probe tips
 // together (it beeps in continuity mode). Keyboard: arrows rotate, Enter turns the dial, hold
 // Space to touch the probes. Three.js is loaded only once the multimeter scrolls into view.
@@ -6,7 +6,6 @@
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js';
 
 const container = document.getElementById('multimeter');
-const wide = window.matchMedia('(min-width: 1200px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Dial positions, clockwise; angle is in degrees from straight up
@@ -25,15 +24,18 @@ let visible = false;
 let api = null; // Set once the scene is built: { resume, pause }
 
 if (container) {
+  // Touch screens: "tap" instead of "click", and spinning only works sideways (up and down scrolls the page)
+  const hint = container.querySelector('.mm-hint');
+  if (hint && window.matchMedia('(hover: none) and (max-width: 1199px)').matches) {
+    hint.textContent = 'Swipe sideways to spin · Tap the dial · Hold a probe';
+  }
+
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && wide.matches && !started) start();
+    if (visible && !started) start();
     else if (api) visible ? api.resume() : api.pause();
   });
   io.observe(container);
-  wide.addEventListener('change', () => {
-    if (wide.matches && visible && !started) start();
-  });
 }
 
 async function start() {
@@ -410,6 +412,7 @@ function build(THREE) {
     canvas.style.cursor = 'grab';
   };
   canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault()); // Long-press menu on phones
   canvas.addEventListener('pointercancel', endDrag);
 
   // ---- Keyboard ----
@@ -436,7 +439,7 @@ function build(THREE) {
 
   // ---- Size ----
   const resize = () => {
-    const w = container.clientWidth,
+    const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);

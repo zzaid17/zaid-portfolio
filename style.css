@@ -816,15 +816,9 @@ body.modal-open {
   text-wrap: pretty; /* Avoid a single word on the last line */
 }
 
-/* "(Or play with the multimeter.)" only shows where the multimeter does */
+/* "(Or play with the multimeter.)": its own line, under the first sentence */
 .mm-mention {
-  display: none;
-}
-
-@media (min-width: 1200px) {
-  .mm-mention {
-    display: block; /* Its own line, under the first sentence */
-  }
+  display: block;
 }
 
 #contact form .btn2 {
@@ -842,10 +836,42 @@ body.modal-open {
   }
 }
 
-/* 3D multimeter beside the contact form (js/multimeter.js). Desktop only for now: hidden below
-   1200px, where Three.js isn't loaded at all. */
+/* 3D multimeter (js/multimeter.js): below the contact form, and beside it at 1200px and up */
 .multimeter {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 2.5rem auto 0;
+  border-radius: 16px;
+  outline: none;
+  -webkit-user-select: none; /* Holding a probe on a phone doesn't select text or open a menu */
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.multimeter canvas {
+  display: block;
+  width: min(300px, 80vw);
+  aspect-ratio: 340 / 470;
+  touch-action: pan-y; /* Up and down swipes scroll the page; sideways drags spin the meter */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.multimeter.ready canvas {
+  opacity: 1;
+}
+
+.mm-hint {
+  font-size: 13px;
+  color: #8a9bb0;
+  margin-top: 4px;
+}
+
+.multimeter:focus-visible {
+  outline: 2px solid #6fa8dc;
+  outline-offset: 4px;
 }
 
 .mm-live {
@@ -872,38 +898,15 @@ body.modal-open {
   }
 
   .multimeter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     flex: 0 0 340px;
     position: relative;
-    border-radius: 16px;
-    outline: none;
+    margin: 0;
   }
 
   .multimeter canvas {
-    display: block;
     width: 340px;
-    height: 470px;
     cursor: grab;
-    touch-action: none; /* Dragging spins the meter instead of scrolling */
-    opacity: 0;
-    transition: opacity 0.6s ease;
-  }
-
-  .multimeter.ready canvas {
-    opacity: 1;
-  }
-
-  .mm-hint {
-    font-size: 13px;
-    color: #8a9bb0;
-    margin-top: 4px;
-  }
-
-  .multimeter:focus-visible {
-    outline: 2px solid #6fa8dc;
-    outline-offset: 4px;
+    touch-action: none; /* Dragging spins the meter in any direction instead of scrolling */
   }
 }
 
