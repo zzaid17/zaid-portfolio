@@ -1000,6 +1000,26 @@ body.modal-open { /* Set by popup.js while a popup is open, so the page behind i
   }
 }
 
+/* Section dividers (single scrolling page, below 900px): a short centred line between sections, a horizontal take on the
+   experience timeline's line that fades out at both ends */
+
+@media (max-width: 899px) {
+  #experience, #projects, #contact {
+    position: relative;
+  }
+
+  #experience::before, #projects::before, #contact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(60%, 320px);
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, rgba(111, 168, 220, 0.5) 15%, #6fa8dc 50%, rgba(111, 168, 220, 0.5) 85%, transparent 100%);
+  }
+}
+
 /* Sidebar + pages layout (desktop)
    A sidebar on the left (20%) holds the page links, LinkedIn, GitHub and the resume. Pages open one at a
    time in the panel on the right (80%); pages.js adds the "paged" class to <body> to switch this on.
