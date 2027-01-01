@@ -17,7 +17,7 @@ Deployed to zaidhoda.com by GitHub Pages from `main`.
 - Experience and project descriptions stay high-level and personal, not technical.
   Avoid tool names, part numbers and metrics unless asked.
 - Zaid writes and edits descriptions; when new text is needed, draft it and point it out for review.
-- Experience roles are listed oldest first within each organization.
+- Experience roles are listed newest first within each organization, except CNRL (oldest first for now).
 
 ## Layout
 
